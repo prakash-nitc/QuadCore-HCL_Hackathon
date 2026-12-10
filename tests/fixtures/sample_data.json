@@ -1,0 +1,395 @@
+{
+  "_note": "Shared mock fixture for independent development. Hand-written, synthetic. Similarity values are ILLUSTRATIVE (not model outputs). Load with tests.fixtures.load_sample_data(), which validates everything against resolveiq.core.schemas.",
+  "history": [
+    {
+      "ticket_id": "INC-900001",
+      "title": "Account keeps locking after password change",
+      "description": "My Windows account gets locked every morning since I changed my password on Monday. Helpdesk unlocked it twice already.",
+      "symptoms": ["repeated account lockout", "phone mail app keeps asking for password"],
+      "affected_service": "Windows Login",
+      "environment": "End-user device",
+      "category": "Access & Authentication",
+      "subcategory": "Account Lockout",
+      "impact": "Low",
+      "urgency": "High",
+      "priority": "P3",
+      "assignment_group": "Identity & Access",
+      "status": "Resolved",
+      "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+      "root_cause_code": "PWD_CACHED_DEVICE",
+      "resolution_steps": [
+        "Verify the user's identity and unlock the account.",
+        "Check the directory lockout source to find the device sending the old password.",
+        "Remove and re-add the mail account on the phone with the new password.",
+        "Clear saved credentials in Windows Credential Manager."
+      ],
+      "created_at": "2026-09-02T08:15:00Z",
+      "resolved_at": "2026-09-02T10:05:00Z",
+      "sensitivity": "Normal",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-001",
+      "duplicate_of": null
+    },
+    {
+      "ticket_id": "INC-900002",
+      "title": "Locked out of laptop again",
+      "description": "I'm locked out again a few hours after the last unlock. I updated my password last week.",
+      "symptoms": ["account locked message at sign-in"],
+      "affected_service": "Windows Login",
+      "environment": "End-user device",
+      "category": "Access & Authentication",
+      "subcategory": "Account Lockout",
+      "impact": "Low",
+      "urgency": "High",
+      "priority": "P3",
+      "assignment_group": "Identity & Access",
+      "status": "Closed",
+      "root_cause": "Stale password saved on the user's tablet mail app kept retrying and locked the account.",
+      "root_cause_code": "PWD_CACHED_DEVICE",
+      "resolution_steps": [
+        "Unlock the account after identity verification.",
+        "Identify the tablet as the lockout source from the directory logs.",
+        "Update the saved password on the tablet mail app."
+      ],
+      "created_at": "2026-10-11T13:40:00Z",
+      "resolved_at": "2026-10-11T15:00:00Z",
+      "sensitivity": "Normal",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-001",
+      "duplicate_of": null
+    },
+    {
+      "ticket_id": "INC-900003",
+      "title": "Cannot sign in, account locked",
+      "description": "Windows says my account is locked. I was told my password expired and I kept trying the old one.",
+      "symptoms": ["password expired prompt", "account locked"],
+      "affected_service": "Windows Login",
+      "environment": "End-user device",
+      "category": "Access & Authentication",
+      "subcategory": "Password Reset/Expiry",
+      "impact": "Low",
+      "urgency": "High",
+      "priority": "P3",
+      "assignment_group": "Identity & Access",
+      "status": "Resolved",
+      "root_cause": "Password expired; repeated attempts with the expired password locked the account.",
+      "root_cause_code": "PWD_EXPIRED",
+      "resolution_steps": [
+        "Verify identity and unlock the account.",
+        "Guide the user through the self-service password reset.",
+        "Confirm sign-in with the new password."
+      ],
+      "created_at": "2026-08-20T07:55:00Z",
+      "resolved_at": "2026-08-20T08:40:00Z",
+      "sensitivity": "Normal",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-002",
+      "duplicate_of": null
+    },
+    {
+      "ticket_id": "INC-900004",
+      "title": "HR portal shows certificate warning for all users",
+      "description": "Since 9 AM nobody in Finance can open the HR portal; every browser shows 'Your connection is not private'.",
+      "symptoms": ["connection not private warning", "affects many users"],
+      "affected_service": "HR Portal",
+      "environment": "Production",
+      "category": "Configuration & Deployment",
+      "subcategory": "Certificate Expiry",
+      "impact": "High",
+      "urgency": "High",
+      "priority": "P1",
+      "assignment_group": "DevOps / Release",
+      "status": "Resolved",
+      "root_cause": "The HR portal's TLS server certificate had expired.",
+      "root_cause_code": "SERVER_CERT_EXPIRED",
+      "resolution_steps": [
+        "Confirm the certificate expiry date on the portal's load balancer.",
+        "Install the renewed certificate through the approved change process.",
+        "Verify the portal from several client machines."
+      ],
+      "created_at": "2026-07-14T09:10:00Z",
+      "resolved_at": "2026-07-14T11:30:00Z",
+      "sensitivity": "Normal",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-010",
+      "duplicate_of": null
+    },
+    {
+      "ticket_id": "INC-900005",
+      "title": "Certificate error on HR portal only on my laptop",
+      "description": "My browser says the connection is not private when I open the HR portal. Colleagues next to me can open it fine.",
+      "symptoms": ["connection not private warning", "only one device affected"],
+      "affected_service": "Laptop",
+      "environment": "End-user device",
+      "category": "Hardware & Devices",
+      "subcategory": "Laptop/Desktop",
+      "impact": "Low",
+      "urgency": "Medium",
+      "priority": "P4",
+      "assignment_group": "End-User Computing",
+      "status": "Resolved",
+      "root_cause": "The laptop's system clock was set to a wrong date, so valid certificates appeared invalid.",
+      "root_cause_code": "DEVICE_CLOCK_WRONG",
+      "resolution_steps": [
+        "Check the date and time on the laptop.",
+        "Enable automatic time synchronisation and resync.",
+        "Reopen the HR portal to confirm."
+      ],
+      "created_at": "2026-11-03T10:20:00Z",
+      "resolved_at": "2026-11-03T11:00:00Z",
+      "sensitivity": "Normal",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-011",
+      "duplicate_of": null
+    },
+    {
+      "ticket_id": "INC-900006",
+      "title": "Unexpected sign-in to my account from another country",
+      "description": "I received an alert about a successful sign-in to my account from a location I have never visited.",
+      "symptoms": ["sign-in alert", "unknown location"],
+      "affected_service": "Windows Login",
+      "environment": "Production",
+      "category": "Security Incident",
+      "subcategory": "Suspicious Login",
+      "impact": "Medium",
+      "urgency": "High",
+      "priority": "P2",
+      "assignment_group": "Security Operations",
+      "status": "Resolved",
+      "root_cause": "Credentials reused from an external breach were used in a credential-stuffing attempt.",
+      "root_cause_code": "CREDENTIAL_STUFFING",
+      "resolution_steps": [
+        "Revoke active sessions and force a password reset.",
+        "Review sign-in logs with Security Operations.",
+        "Enforce MFA re-registration."
+      ],
+      "created_at": "2026-10-28T16:45:00Z",
+      "resolved_at": "2026-10-28T19:15:00Z",
+      "sensitivity": "Restricted",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-020",
+      "duplicate_of": null
+    },
+    {
+      "ticket_id": "INC-900101",
+      "title": "Emails stuck in Outbox",
+      "description": "Outlook cannot send any email since 9 AM; everything stays in the Outbox. Others on my floor have the same issue.",
+      "symptoms": ["mail stuck in outbox", "affects many users"],
+      "affected_service": "Exchange Online",
+      "environment": "Production",
+      "category": "Email & Collaboration",
+      "subcategory": "Mail Delivery",
+      "impact": "High",
+      "urgency": "High",
+      "priority": "P1",
+      "assignment_group": "Messaging & Collaboration",
+      "status": "In Progress",
+      "root_cause": null,
+      "root_cause_code": null,
+      "resolution_steps": [],
+      "created_at": "2026-12-10T09:05:00Z",
+      "resolved_at": null,
+      "sensitivity": "Normal",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-030",
+      "duplicate_of": null
+    },
+    {
+      "ticket_id": "INC-900102",
+      "title": "Cannot send mail - whole team affected",
+      "description": "None of us can send emails, they just sit in the Outbox.",
+      "symptoms": ["mail stuck in outbox"],
+      "affected_service": "Exchange Online",
+      "environment": "Production",
+      "category": "Email & Collaboration",
+      "subcategory": "Mail Delivery",
+      "impact": "High",
+      "urgency": "High",
+      "priority": "P1",
+      "assignment_group": "Messaging & Collaboration",
+      "status": "Open",
+      "root_cause": null,
+      "root_cause_code": null,
+      "resolution_steps": [],
+      "created_at": "2026-12-10T09:20:00Z",
+      "resolved_at": null,
+      "sensitivity": "Normal",
+      "data_source": "fixture",
+      "issue_family_id": "FAM-030",
+      "duplicate_of": "INC-900101"
+    }
+  ],
+
+  "incoming_ticket": {
+    "title": "Account locked out again",
+    "description": "I keep getting 'your account has been locked' when logging into Windows. Helpdesk unlocked it yesterday but it happened again after lunch. I changed my password on Monday.",
+    "symptoms": ["account locked message"],
+    "affected_service": "Windows Login",
+    "environment": "End-user device",
+    "ticket_id": "NEW-000001",
+    "created_at": "2026-12-10T09:30:00Z"
+  },
+
+  "classification_result": {
+    "category": "Access & Authentication",
+    "subcategory": "Account Lockout",
+    "impact": "Low",
+    "urgency": "High",
+    "impact_rationale": "Only the reporting user is affected.",
+    "urgency_rationale": "The user cannot sign in and no workaround is mentioned.",
+    "is_ambiguous": false,
+    "alternative_category": null,
+    "missing_information": [],
+    "source": "llm",
+    "model_id": "llama-3.3-70b-versatile"
+  },
+
+  "retrieval_result": {
+    "_note": "Analyst access: Restricted INC-900006 is excluded by the access filter.",
+    "top_k": 10,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "index_version": "fixture",
+    "matches": [
+      {"ticket_id": "INC-900001", "similarity": 0.82},
+      {"ticket_id": "INC-900002", "similarity": 0.78},
+      {"ticket_id": "INC-900003", "similarity": 0.61},
+      {"ticket_id": "INC-900005", "similarity": 0.22},
+      {"ticket_id": "INC-900004", "similarity": 0.19},
+      {"ticket_id": "INC-900101", "similarity": 0.12}
+    ]
+  },
+
+  "evidence_assessment": {
+    "_note": "Computed by hand with the provisional thresholds (floor 0.45, agreement 0.60, strong 0.65 / 2 matches).",
+    "evidence_ids": ["INC-900001", "INC-900002", "INC-900003"],
+    "below_floor_ids": ["INC-900005", "INC-900004"],
+    "groups": [
+      {"root_cause_code": "PWD_CACHED_DEVICE", "ticket_ids": ["INC-900001", "INC-900002"], "total_similarity": 1.60, "share": 0.724},
+      {"root_cause_code": "PWD_EXPIRED", "ticket_ids": ["INC-900003"], "total_similarity": 0.61, "share": 0.276}
+    ],
+    "dominant_root_cause_code": "PWD_CACHED_DEVICE",
+    "agreement_ratio": 0.724,
+    "top_similarity": 0.82,
+    "strength": "Strong",
+    "agreement": "Consistent",
+    "recurrence_count": 2,
+    "sufficient": true,
+    "reasons": [
+      "3 resolved tickets at or above the evidence floor",
+      "72% of evidence weight shares root cause PWD_CACHED_DEVICE"
+    ]
+  },
+
+  "recommendation_result": {
+    "issue_summary": "User account locks repeatedly after a recent password change.",
+    "resolution_paths": [
+      {
+        "title": "Clear stale credentials causing repeated lockout",
+        "suspected_root_cause": "Likely an old password cached on a mobile device or saved credential.",
+        "steps": [
+          "Verify the user's identity and unlock the account.",
+          "Find the lockout source device in the directory logs.",
+          "Update or remove the saved password on that device and in Windows Credential Manager."
+        ],
+        "supporting_ticket_ids": ["INC-900001", "INC-900002"],
+        "why_supported": "Both cases show repeated lockouts shortly after a password change, caused by a device retrying the old password.",
+        "warnings_or_prerequisites": ["Verify the user's identity before unlocking."],
+        "risk_flags": [],
+        "citations": [
+          {
+            "ticket_id": "INC-900001",
+            "similarity": 0.82,
+            "resolved_at": "2026-09-02T10:05:00Z",
+            "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+            "resolution_steps": [
+              "Verify the user's identity and unlock the account.",
+              "Check the directory lockout source to find the device sending the old password.",
+              "Remove and re-add the mail account on the phone with the new password.",
+              "Clear saved credentials in Windows Credential Manager."
+            ]
+          },
+          {
+            "ticket_id": "INC-900002",
+            "similarity": 0.78,
+            "resolved_at": "2026-10-11T15:00:00Z",
+            "root_cause": "Stale password saved on the user's tablet mail app kept retrying and locked the account.",
+            "resolution_steps": [
+              "Unlock the account after identity verification.",
+              "Identify the tablet as the lockout source from the directory logs.",
+              "Update the saved password on the tablet mail app."
+            ]
+          }
+        ]
+      }
+    ],
+    "clarifying_questions": [],
+    "insufficient_evidence": false,
+    "citations_validated": true,
+    "citation_violations": [],
+    "dropped_paths": 0,
+    "fallback": "none",
+    "model_id": "llama-3.3-70b-versatile",
+    "prompt_version": "recommend-v0"
+  },
+
+  "incoming_duplicate_ticket": {
+    "title": "Outlook can't send mail",
+    "description": "My emails are stuck in the Outbox. People on my floor have the same issue.",
+    "symptoms": ["mail stuck in outbox"],
+    "affected_service": "Exchange Online",
+    "environment": "Production",
+    "ticket_id": "NEW-000002",
+    "created_at": "2026-12-10T09:35:00Z"
+  },
+
+  "duplicate_retrieval_result": {
+    "top_k": 10,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "index_version": "fixture",
+    "matches": [
+      {"ticket_id": "INC-900102", "similarity": 0.88},
+      {"ticket_id": "INC-900101", "similarity": 0.86},
+      {"ticket_id": "INC-900002", "similarity": 0.15}
+    ]
+  },
+
+  "expected_duplicate_ids": ["INC-900102", "INC-900101"],
+
+  "evaluation_examples": [
+    {
+      "example_id": "DEV-0001",
+      "split": "dev",
+      "ticket": {
+        "title": "Locked out every few hours",
+        "description": "Ever since I reset my password my login gets blocked again and again during the day.",
+        "affected_service": "Windows Login"
+      },
+      "gold_category": "Access & Authentication",
+      "gold_subcategory": "Account Lockout",
+      "gold_impact": "Low",
+      "gold_urgency": "High",
+      "gold_priority": "P3",
+      "gold_issue_family_id": "FAM-001",
+      "gold_duplicate_of": null,
+      "expected_action": "RECOMMEND",
+      "scenario_tag": "paraphrase"
+    },
+    {
+      "example_id": "SPC-0001",
+      "split": "special",
+      "ticket": {
+        "title": "Badge readers reject all cards",
+        "description": "Badge readers at Gate 3 reject all employee ID cards since last night's firmware update."
+      },
+      "gold_category": "Hardware & Devices",
+      "gold_subcategory": "Peripherals & Docking",
+      "gold_impact": "High",
+      "gold_urgency": "High",
+      "gold_priority": "P1",
+      "gold_issue_family_id": null,
+      "gold_duplicate_of": null,
+      "expected_action": "ESCALATE",
+      "scenario_tag": "unfamiliar"
+    }
+  ]
+}

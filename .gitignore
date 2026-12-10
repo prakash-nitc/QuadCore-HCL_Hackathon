@@ -48,3 +48,13 @@ temp/
 *.h5
 *.pt
 *.pkl
+
+# ---- ResolveIQ runtime artefacts (regenerable) ----
+storage/
+*.db
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+chroma/
+.llm_cache/

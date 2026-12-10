@@ -1,17 +1,17 @@
 # Team plan and work division
 
-> Fill this in as soon as the problem statement is out. Each member owns separate folders and tasks, so we don't overlap.
+> Each member owns separate files and tasks, so we don't overlap.
 
 ## Ownership
 
-| Member | GitHub | Primary area | Owns folder(s) | Backup for |
-|--------|--------|--------------|----------------|------------|
-| Member 1 | `@username` | e.g. Frontend / UI | e.g. `frontend/` | Member 4 |
-| Member 2 | `@username` | e.g. Backend / APIs | e.g. `backend/` | Member 3 |
-| Member 3 | `@username` | e.g. Data / ML / Core logic | e.g. `ml/` or `core/` | Member 2 |
-| Member 4 | `@username` | e.g. Integration, testing, deployment, docs and demo | e.g. `tests/`, `deploy/`, `docs/` | Member 1 |
+Final file ownership is in **[TEAM_OWNERSHIP.md](TEAM_OWNERSHIP.md)**. The merge order (waves 0–4) is in **[INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md)**.
 
-_The areas above are only an example. Change them to fit the problem statement._
+| Member | Primary area |
+|--------|--------------|
+| Prakash | Retrieval, duplicates, evidence, SQLite persistence, search and access restrictions, retrieval evaluation |
+| Suryashis | Groq client, RAG generation, citations, decision policy, FastAPI and orchestration, audit, final integration |
+| Pranay | Embeddings, ChromaDB index, LLM classification, neighbour vote, confidence, priority matrix |
+| Venky | Synthetic dataset, preprocessing, TF-IDF baseline, Streamlit UI, feedback, MTTR, evaluation report |
 
 ---
 
