@@ -98,10 +98,10 @@ docs: update setup steps in README
 
 ## 5. Rules to avoid overlap
 
-1. **Folder ownership.** Each top-level code folder has one owner (see [docs/TEAM_PLAN.md](docs/TEAM_PLAN.md)). Need to change someone else's folder? Tell them first, or ask them to make the change.
+1. **Folder ownership.** Each top-level code folder has one owner (see the Team QuadCore table in [README.md](README.md)). Need to change someone else's folder? Tell them first, or ask them to make the change.
 2. **Shared files** (`README.md`, root config files, dependency files such as `package.json` or `requirements.txt`): keep edits small and say so in the team chat before pushing.
 3. **Claim a task before starting it.** Create or assign a GitHub Issue to yourself, so two people never build the same thing.
-4. **Agree on contracts early.** API request/response shapes, data schemas and function signatures go in `docs/` before anyone writes the code. Then frontend and backend can work in parallel.
+4. **Agree on contracts early.** API request/response shapes, data schemas and function signatures are agreed in `resolveiq/core/schemas.py` before anyone writes the code. Then frontend and backend can work in parallel.
 5. **Never force-push to `main`.** Force-push only to your own branch, and only if nobody else is using it.
 6. **Never commit secrets** (API keys, `.env` files, passwords). Put a `.env.example` with placeholder values in the repo instead.
 
