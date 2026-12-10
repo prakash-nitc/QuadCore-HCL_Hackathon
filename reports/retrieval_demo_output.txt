@@ -1,0 +1,124 @@
+
+=== 1. Known recurring incident  [analyst]
+ticket: 'Account locked again after password change' | completeness=Complete
+top resolved matches:
+  #1 INC-100267 sim=0.896 Normal     Account Lockout          PWD_CACHED_DEVICE
+  #2 INC-101332 sim=0.896 Normal     Account Lockout          PWD_CACHED_DEVICE
+  #3 INC-101114 sim=0.895 Normal     Account Lockout          PWD_CACHED_DEVICE
+  #4 INC-100939 sim=0.894 Normal     Account Lockout          PWD_CACHED_DEVICE
+  #5 INC-100307 sim=0.892 Normal     Account Lockout          PWD_CACHED_DEVICE
+evidence: sufficient=True strength=Strong agreement=Consistent dominant=PWD_CACHED_DEVICE recurrence=5 evidence_ids=['INC-100267', 'INC-101332', 'INC-101114', 'INC-100939', 'INC-100307']
+  group PWD_CACHED_DEVICE: share=1.00 tickets=['INC-100267', 'INC-101332', 'INC-101114', 'INC-100939', 'INC-100307']
+  - 5 resolved tickets above the floor; best similarity 0.90.
+  - Evidence agrees: PWD_CACHED_DEVICE carries 100% of the weight.
+  - Recurring issue: 5 similar resolved tickets share root cause PWD_CACHED_DEVICE.
+duplicates: none
+restricted tickets returned: 0
+
+=== 2. Paraphrased historical incident  [analyst]
+ticket: 'Remote access program never finishes linking up' | completeness=Complete
+top resolved matches:
+  #1 INC-100934 sim=0.640 Normal     VPN                      VPN_CLIENT_OUTDATED
+  #2 INC-100308 sim=0.638 Normal     VPN                      VPN_CLIENT_OUTDATED
+  #3 INC-101456 sim=0.635 Normal     VPN                      VPN_CLIENT_OUTDATED
+  #4 INC-101407 sim=0.628 Normal     VPN                      VPN_CLIENT_OUTDATED
+  #5 INC-101101 sim=0.627 Normal     VPN                      VPN_CLIENT_OUTDATED
+evidence: sufficient=True strength=Weak agreement=Consistent dominant=VPN_CLIENT_OUTDATED recurrence=5 evidence_ids=['INC-100934', 'INC-100308', 'INC-101456', 'INC-101407', 'INC-101101']
+  group VPN_CLIENT_OUTDATED: share=1.00 tickets=['INC-100934', 'INC-100308', 'INC-101456', 'INC-101407', 'INC-101101']
+  - Weak evidence: 5 resolved ticket(s) above floor 0.57, best similarity 0.64 (strong needs >= 2 tickets and best >= 0.65).
+  - Evidence agrees: VPN_CLIENT_OUTDATED carries 100% of the weight.
+  - Recurring issue: 5 similar resolved tickets share root cause VPN_CLIENT_OUTDATED.
+duplicates: none
+restricted tickets returned: 0
+
+=== 3a. Similar symptoms - one device  [analyst]
+ticket: 'Security warning on HR Portal only on my laptop' | completeness=Complete
+top resolved matches:
+  #1 INC-101227 sim=0.858 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #2 INC-101314 sim=0.856 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #3 INC-101463 sim=0.854 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #4 INC-100976 sim=0.851 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #5 INC-101017 sim=0.844 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+evidence: sufficient=True strength=Strong agreement=Consistent dominant=DEVICE_CLOCK_WRONG recurrence=5 evidence_ids=['INC-101227', 'INC-101314', 'INC-101463', 'INC-100976', 'INC-101017']
+  group DEVICE_CLOCK_WRONG: share=1.00 tickets=['INC-101227', 'INC-101314', 'INC-101463', 'INC-100976', 'INC-101017']
+  - 5 resolved tickets above the floor; best similarity 0.86.
+  - Evidence agrees: DEVICE_CLOCK_WRONG carries 100% of the weight.
+  - Recurring issue: 5 similar resolved tickets share root cause DEVICE_CLOCK_WRONG.
+duplicates: none
+restricted tickets returned: 0
+
+=== 3b. Similar symptoms - everyone (different root cause)  [analyst]
+ticket: "HR Portal shows 'connection not private' for all staff" | completeness=Complete
+top resolved matches:
+  #1 INC-100965 sim=0.824 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #2 INC-100835 sim=0.813 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #3 INC-101113 sim=0.802 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #4 INC-100687 sim=0.783 Normal     Laptop/Desktop           DEVICE_CLOCK_WRONG
+  #5 INC-100156 sim=0.779 Normal     Certificate Expiry       SERVER_CERT_EXPIRED
+evidence: sufficient=True strength=Strong agreement=Consistent dominant=DEVICE_CLOCK_WRONG recurrence=4 evidence_ids=['INC-100965', 'INC-100835', 'INC-101113', 'INC-100687', 'INC-100156']
+  group DEVICE_CLOCK_WRONG: share=0.81 tickets=['INC-100965', 'INC-100835', 'INC-101113', 'INC-100687']
+  group SERVER_CERT_EXPIRED: share=0.19 tickets=['INC-100156']
+  - 5 resolved tickets above the floor; best similarity 0.82.
+  - Evidence agrees: DEVICE_CLOCK_WRONG carries 81% of the weight.
+  - Recurring issue: 4 similar resolved tickets share root cause DEVICE_CLOCK_WRONG.
+duplicates: none
+restricted tickets returned: 0
+
+=== 4. Potential duplicate of an open incident  [analyst]
+ticket: 'Team cannot send any email' | completeness=Complete
+top resolved matches:
+  #1 INC-101707 sim=0.722 Normal     Mail Delivery            MAIL_SERVICE_OUTAGE
+  #2 INC-100851 sim=0.695 Normal     Mail Delivery            MAIL_SERVICE_OUTAGE
+  #3 INC-100582 sim=0.688 Normal     Mail Delivery            MAIL_SERVICE_OUTAGE
+  #4 INC-100700 sim=0.683 Normal     Mail Delivery            MAIL_SERVICE_OUTAGE
+  #5 INC-100481 sim=0.675 Normal     Mail Delivery            MAIL_SERVICE_OUTAGE
+evidence: sufficient=True strength=Strong agreement=Consistent dominant=MAIL_SERVICE_OUTAGE recurrence=5 evidence_ids=['INC-101707', 'INC-100851', 'INC-100582', 'INC-100700', 'INC-100481']
+  group MAIL_SERVICE_OUTAGE: share=1.00 tickets=['INC-101707', 'INC-100851', 'INC-100582', 'INC-100700', 'INC-100481']
+  - 5 resolved tickets above the floor; best similarity 0.72.
+  - Evidence agrees: MAIL_SERVICE_OUTAGE carries 100% of the weight.
+  - Recurring issue: 5 similar resolved tickets share root cause MAIL_SERVICE_OUTAGE.
+POTENTIAL DUPLICATE: INC-101799 (Open) sim=0.720 3.3 h apart - Outbound email outage
+POTENTIAL DUPLICATE: INC-101786 (In Progress) sim=0.716 15.7 h apart - Outbound email outage
+restricted tickets returned: 0
+
+=== 5. Unfamiliar incident  [analyst]
+ticket: 'Training room smart whiteboard ignores pen input' | completeness=Complete
+top resolved matches:
+  #1 INC-100556 sim=0.286 Normal     Meetings/Chat            TEAMS_AUDIO_DEVICE
+  #2 INC-100624 sim=0.283 Normal     Meetings/Chat            TEAMS_AUDIO_DEVICE
+  #3 INC-100348 sim=0.281 Normal     Meetings/Chat            TEAMS_AUDIO_DEVICE
+  #4 INC-101375 sim=0.277 Normal     Peripherals & Docking    DOCK_FIRMWARE
+  #5 INC-100404 sim=0.266 Normal     Meetings/Chat            TEAMS_AUDIO_DEVICE
+evidence: sufficient=False strength=None agreement=Not applicable dominant=None recurrence=0 evidence_ids=[]
+  - No resolved historical ticket reaches the evidence floor 0.57 (best resolved match 0.29).
+duplicates: none
+restricted tickets returned: 0
+
+=== 6a. Restricted evidence - analyst  [analyst]
+ticket: 'Entered my password on a fake login page' | completeness=Complete
+top resolved matches:
+  #1 INC-101114 sim=0.510 Normal     Account Lockout          PWD_CACHED_DEVICE
+  #2 INC-100171 sim=0.502 Normal     Account Lockout          PWD_CACHED_DEVICE
+  #3 INC-101356 sim=0.497 Normal     Password Reset/Expiry    PWD_EXPIRED
+  #4 INC-101415 sim=0.494 Normal     Password Reset/Expiry    PWD_EXPIRED
+  #5 INC-100526 sim=0.489 Normal     Password Reset/Expiry    PWD_EXPIRED
+evidence: sufficient=False strength=None agreement=Not applicable dominant=None recurrence=0 evidence_ids=[]
+  - No resolved historical ticket reaches the evidence floor 0.57 (best resolved match 0.51).
+duplicates: none
+restricted tickets returned: 0
+
+=== 6b. Restricted evidence - security analyst  [security_analyst]
+ticket: 'Entered my password on a fake login page' | completeness=Complete
+top resolved matches:
+  #1 INC-101413 sim=0.836 Restricted Phishing                 PHISHING_REPORTED
+  #2 INC-100192 sim=0.821 Restricted Phishing                 PHISHING_REPORTED
+  #3 INC-101391 sim=0.819 Restricted Phishing                 PHISHING_REPORTED
+  #4 INC-100912 sim=0.819 Restricted Phishing                 PHISHING_REPORTED
+  #5 INC-100054 sim=0.801 Restricted Phishing                 PHISHING_REPORTED
+evidence: sufficient=True strength=Strong agreement=Consistent dominant=PHISHING_REPORTED recurrence=5 evidence_ids=['INC-101413', 'INC-100192', 'INC-101391', 'INC-100912', 'INC-100054']
+  group PHISHING_REPORTED: share=1.00 tickets=['INC-101413', 'INC-100192', 'INC-101391', 'INC-100912', 'INC-100054']
+  - 5 resolved tickets above the floor; best similarity 0.84.
+  - Evidence agrees: PHISHING_REPORTED carries 100% of the weight.
+  - Recurring issue: 5 similar resolved tickets share root cause PHISHING_REPORTED.
+duplicates: none
+restricted tickets returned: 10

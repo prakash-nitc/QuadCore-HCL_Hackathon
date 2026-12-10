@@ -1,0 +1,463 @@
+{
+  "split": "dev",
+  "thresholds_version": "dev-calibrated-1",
+  "thresholds_calibrated": false,
+  "sections": [
+    {
+      "name": "semantic_retrieval",
+      "n_examples": 100,
+      "metrics": {
+        "hit@1": 0.98,
+        "precision@1": 0.98,
+        "hit@3": 0.99,
+        "precision@3": 0.977,
+        "hit@5": 0.99,
+        "precision@5": 0.964,
+        "mrr@5": 0.985
+      },
+      "notes": [
+        "Relevance = same gold issue family; resolved-only search; security_analyst access.",
+        "Precision@k equals capped Recall@k here (every family has more than k resolved tickets)."
+      ]
+    },
+    {
+      "name": "keyword_baseline",
+      "n_examples": 0,
+      "metrics": {},
+      "notes": [
+        "Not run: KeywordBaseline.__init__ is not implemented yet (owner: Venky).. TF-IDF baseline is scheduled for a later phase."
+      ]
+    },
+    {
+      "name": "evidence_assessment",
+      "n_examples": 106,
+      "metrics": {
+        "familiar_sufficient_rate": 0.95,
+        "familiar_strong_rate": 0.84,
+        "dominant_root_cause_correct": 0.94,
+        "dominant_root_cause_correct_when_sufficient": 0.989,
+        "conflicting_rate": 0.02,
+        "unfamiliar_n": 6,
+        "unfamiliar_sufficient_rate": 0,
+        "unfamiliar_strong_rate": 0
+      },
+      "notes": [
+        "Thresholds dev-calibrated-1 (calibrated=False).",
+        "dominant_root_cause_correct compares the similarity-weighted dominant root-cause group with the gold family's root cause code (examples without evidence count as incorrect); _when_sufficient restricts it to examples that have evidence."
+      ]
+    },
+    {
+      "name": "duplicate_detection",
+      "n_examples": 106,
+      "metrics": {
+        "gold_duplicates": 19,
+        "tp": 19,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.905,
+        "recall": 1.0,
+        "f1": 0.95
+      },
+      "notes": [
+        "duplicate_threshold=0.525, window=72.0 h; candidates come from the Open/In Progress search only."
+      ]
+    },
+    {
+      "name": "restricted_access",
+      "n_examples": 106,
+      "metrics": {
+        "restricted_hits_returned_to_analyst": 0,
+        "security_examples": 8,
+        "security_examples_with_restricted_evidence_for_security_analyst": 8
+      },
+      "notes": [
+        "Analyst searches must return 0 Restricted tickets; security analysts should still see them."
+      ]
+    }
+  ],
+  "calibration": {
+    "n_examples": 106,
+    "familiar": 100,
+    "unfamiliar": 6,
+    "unfamiliar_top1_similarity": {
+      "n": 6,
+      "p5": 0.247,
+      "p10": 0.351,
+      "p25": 0.351,
+      "p50": 0.368,
+      "p75": 0.531,
+      "p90": 0.56,
+      "p95": 0.56
+    },
+    "top1_similarity_when_top1_relevant": {
+      "n": 98,
+      "p5": 0.579,
+      "p10": 0.62,
+      "p25": 0.669,
+      "p50": 0.73,
+      "p75": 0.755,
+      "p90": 0.783,
+      "p95": 0.813
+    },
+    "best_relevant_similarity": {
+      "n": 99,
+      "p5": 0.579,
+      "p10": 0.62,
+      "p25": 0.669,
+      "p50": 0.729,
+      "p75": 0.755,
+      "p90": 0.783,
+      "p95": 0.813
+    },
+    "best_irrelevant_similarity": {
+      "n": 31,
+      "p5": 0.416,
+      "p10": 0.434,
+      "p25": 0.579,
+      "p50": 0.618,
+      "p75": 0.695,
+      "p90": 0.711,
+      "p95": 0.728
+    },
+    "evidence_floor_sweep": [
+      {
+        "floor": 0.4,
+        "familiar_with_evidence": 1,
+        "unfamiliar_with_evidence": 0.333,
+        "youden_j": 0.667,
+        "evidence_precision": 0.964
+      },
+      {
+        "floor": 0.425,
+        "familiar_with_evidence": 1,
+        "unfamiliar_with_evidence": 0.333,
+        "youden_j": 0.667,
+        "evidence_precision": 0.964
+      },
+      {
+        "floor": 0.45,
+        "familiar_with_evidence": 1,
+        "unfamiliar_with_evidence": 0.333,
+        "youden_j": 0.667,
+        "evidence_precision": 0.966
+      },
+      {
+        "floor": 0.475,
+        "familiar_with_evidence": 0.99,
+        "unfamiliar_with_evidence": 0.333,
+        "youden_j": 0.657,
+        "evidence_precision": 0.965
+      },
+      {
+        "floor": 0.5,
+        "familiar_with_evidence": 0.99,
+        "unfamiliar_with_evidence": 0.333,
+        "youden_j": 0.657,
+        "evidence_precision": 0.965
+      },
+      {
+        "floor": 0.525,
+        "familiar_with_evidence": 0.99,
+        "unfamiliar_with_evidence": 0.333,
+        "youden_j": 0.657,
+        "evidence_precision": 0.965
+      },
+      {
+        "floor": 0.55,
+        "familiar_with_evidence": 0.96,
+        "unfamiliar_with_evidence": 0.167,
+        "youden_j": 0.793,
+        "evidence_precision": 0.968
+      },
+      {
+        "floor": 0.575,
+        "familiar_with_evidence": 0.95,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.95,
+        "evidence_precision": 0.967
+      },
+      {
+        "floor": 0.6,
+        "familiar_with_evidence": 0.92,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.92,
+        "evidence_precision": 0.969
+      },
+      {
+        "floor": 0.625,
+        "familiar_with_evidence": 0.88,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.88,
+        "evidence_precision": 0.973
+      },
+      {
+        "floor": 0.65,
+        "familiar_with_evidence": 0.84,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.84,
+        "evidence_precision": 0.97
+      },
+      {
+        "floor": 0.675,
+        "familiar_with_evidence": 0.74,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.74,
+        "evidence_precision": 0.966
+      },
+      {
+        "floor": 0.7,
+        "familiar_with_evidence": 0.64,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.64,
+        "evidence_precision": 0.967
+      },
+      {
+        "floor": 0.725,
+        "familiar_with_evidence": 0.52,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.52,
+        "evidence_precision": 0.961
+      },
+      {
+        "floor": 0.75,
+        "familiar_with_evidence": 0.26,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.26,
+        "evidence_precision": 0.986
+      },
+      {
+        "floor": 0.775,
+        "familiar_with_evidence": 0.14,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.14,
+        "evidence_precision": 1
+      },
+      {
+        "floor": 0.8,
+        "familiar_with_evidence": 0.08,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.08,
+        "evidence_precision": 1
+      },
+      {
+        "floor": 0.825,
+        "familiar_with_evidence": 0.02,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0.02,
+        "evidence_precision": 1
+      },
+      {
+        "floor": 0.85,
+        "familiar_with_evidence": 0,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0,
+        "evidence_precision": null
+      },
+      {
+        "floor": 0.875,
+        "familiar_with_evidence": 0,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0,
+        "evidence_precision": null
+      },
+      {
+        "floor": 0.9,
+        "familiar_with_evidence": 0,
+        "unfamiliar_with_evidence": 0,
+        "youden_j": 0,
+        "evidence_precision": null
+      }
+    ],
+    "duplicate_threshold_sweep": [
+      {
+        "threshold": 0.4,
+        "tp": 19,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.905,
+        "recall": 1.0,
+        "f1": 0.95
+      },
+      {
+        "threshold": 0.425,
+        "tp": 19,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.905,
+        "recall": 1.0,
+        "f1": 0.95
+      },
+      {
+        "threshold": 0.45,
+        "tp": 19,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.905,
+        "recall": 1.0,
+        "f1": 0.95
+      },
+      {
+        "threshold": 0.475,
+        "tp": 19,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.905,
+        "recall": 1.0,
+        "f1": 0.95
+      },
+      {
+        "threshold": 0.5,
+        "tp": 19,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.905,
+        "recall": 1.0,
+        "f1": 0.95
+      },
+      {
+        "threshold": 0.525,
+        "tp": 19,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.905,
+        "recall": 1.0,
+        "f1": 0.95
+      },
+      {
+        "threshold": 0.55,
+        "tp": 17,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.895,
+        "recall": 0.895,
+        "f1": 0.895
+      },
+      {
+        "threshold": 0.575,
+        "tp": 15,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.882,
+        "recall": 0.789,
+        "f1": 0.833
+      },
+      {
+        "threshold": 0.6,
+        "tp": 13,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.684,
+        "f1": 0.813
+      },
+      {
+        "threshold": 0.625,
+        "tp": 12,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.632,
+        "f1": 0.774
+      },
+      {
+        "threshold": 0.65,
+        "tp": 12,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.632,
+        "f1": 0.774
+      },
+      {
+        "threshold": 0.675,
+        "tp": 10,
+        "fp": 0,
+        "fn": 9,
+        "precision": 1.0,
+        "recall": 0.526,
+        "f1": 0.69
+      },
+      {
+        "threshold": 0.7,
+        "tp": 7,
+        "fp": 0,
+        "fn": 12,
+        "precision": 1.0,
+        "recall": 0.368,
+        "f1": 0.538
+      },
+      {
+        "threshold": 0.725,
+        "tp": 7,
+        "fp": 0,
+        "fn": 12,
+        "precision": 1.0,
+        "recall": 0.368,
+        "f1": 0.538
+      },
+      {
+        "threshold": 0.75,
+        "tp": 6,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.316,
+        "f1": 0.48
+      },
+      {
+        "threshold": 0.775,
+        "tp": 1,
+        "fp": 0,
+        "fn": 18,
+        "precision": 1.0,
+        "recall": 0.053,
+        "f1": 0.1
+      },
+      {
+        "threshold": 0.8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "threshold": 0.825,
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "threshold": 0.875,
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  }
+}
