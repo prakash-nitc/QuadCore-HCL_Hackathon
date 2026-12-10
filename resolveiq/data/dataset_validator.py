@@ -1,6 +1,6 @@
 """Dataset validation and loading.
 
-Owner: Venky.
+Owner: Venkatesh.
 
 Checks (SOLUTION_DESIGN.md section 8.7): schema validity, taxonomy membership,
 priority == matrix(impact, urgency) + overrides, timestamp order, resolved
@@ -34,7 +34,7 @@ from resolveiq.core.schemas import (
 from resolveiq.core.settings import get_settings
 from resolveiq.data.ticket_preprocessor import mask_pii
 
-OWNER = "Venky"
+OWNER = "Venkatesh"
 NEAR_DUPLICATE_JACCARD = 0.8      # word-trigram Jaccard at/above this = near-duplicate leakage
 EVAL_ONLY_FIELDS = ("issue_family_id", "duplicate_of")
 _TOKEN = re.compile(r"[a-z0-9]+")

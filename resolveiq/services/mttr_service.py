@@ -1,6 +1,6 @@
 """MTTR analytics (FR-09). Methodology: SOLUTION_DESIGN.md section 14.
 
-Owner: Venky.
+Owner: Venkatesh.
 
 * baseline            = historical_tickets resolved in the period (synthetic, label it)
 * assistant_supported = incoming_tickets resolved in the period that have >= 1 analysis
@@ -19,7 +19,7 @@ from resolveiq.core.schemas import LatencyStats, MTTRReport, MTTRStats
 from resolveiq.database.database import from_db_timestamp, to_db_timestamp, utc_now
 from resolveiq.database.ticket_repository import db_connection
 
-OWNER = "Venky"
+OWNER = "Venkatesh"
 
 
 def _stats(rows: list[tuple[float, str | None, str | None]]) -> MTTRStats:

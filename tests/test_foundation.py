@@ -196,9 +196,9 @@ def test_health(client) -> None:
         ("get", "/api/tickets/INC-000001", None, "get_ticket_by_id", "Prakash"),
         ("post", "/api/tickets/NEW-000001/feedback",
          {"analysis_id": "AN-000000000001", "target_type": "recommendation", "verdict": "useful"},
-         "save_feedback", "Venky"),
-        ("post", "/api/tickets/NEW-000001/resolve", {}, "resolve_ticket", "Venky"),
-        ("get", "/api/analytics/mttr", None, "calculate_mttr", "Venky"),
+         "save_feedback", "Venkatesh"),
+        ("post", "/api/tickets/NEW-000001/resolve", {}, "resolve_ticket", "Venkatesh"),
+        ("get", "/api/analytics/mttr", None, "calculate_mttr", "Venkatesh"),
         ("get", "/api/audit/AN-000000000001", None, "get_audit_record", "Suryashis"),
     ],
 )

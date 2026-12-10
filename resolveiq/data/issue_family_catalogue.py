@@ -1,6 +1,6 @@
 """Hand-written catalogue of issue families used by the synthetic data generator.
 
-Owner: Venky.
+Owner: Venkatesh.
 
 Each family = one real-world problem pattern (SOLUTION_DESIGN.md section 8.4).
 
@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from typing import Any
 
-OWNER = "Venky"
+OWNER = "Venkatesh"
 
 _USER = {"Low": 0.85, "Medium": 0.15}           # usually one person
 _TEAM = {"Low": 0.3, "Medium": 0.6, "High": 0.1}

@@ -25,7 +25,7 @@
       "n_examples": 0,
       "metrics": {},
       "notes": [
-        "Not run: KeywordBaseline.__init__ is not implemented yet (owner: Venky).. TF-IDF baseline is scheduled for a later phase."
+        "Not run: KeywordBaseline.__init__ is not implemented yet (owner: Venkatesh).. TF-IDF baseline is scheduled for a later phase."
       ]
     },
     {

@@ -1,6 +1,6 @@
 """Ticket preprocessing: normalisation, PII masking, completeness check, embedding text.
 
-Owner: Venky.
+Owner: Venkatesh.
 
 `build_embedding_text` is a shared contract (foundation): the index builder (Pranay)
 and the retriever (Prakash) MUST produce identical text for the same fields, so
@@ -16,7 +16,7 @@ from typing import TypeVar
 from resolveiq.core.schemas import Completeness, PreprocessedTicket, TicketInput, TicketText
 from resolveiq.core.settings import get_settings
 
-OWNER = "Venky"
+OWNER = "Venkatesh"
 EMBEDDING_TEXT_VERSION = "embed-text-v1"
 
 T = TypeVar("T", bound=TicketText)

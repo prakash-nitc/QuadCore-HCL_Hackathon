@@ -207,6 +207,6 @@ python -m resolveiq.data.generate_dataset                     # regenerate the s
 | Prakash Kumar Sarangi ([@prakash-nitc](https://github.com/prakash-nitc)) | Semantic retrieval, duplicate detection, evidence assessment, SQLite persistence, search and access control, retrieval evaluation |
 | Suryashis | Groq LLM client, RAG recommendations, citation validation, decision policy, FastAPI and orchestration, audit logging |
 | Pranay | Embeddings, ChromaDB indexing, LLM classification, neighbour vote, classification confidence, priority matrix |
-| Venky | Synthetic dataset and preprocessing, dataset validation, Streamlit UI, feedback, MTTR analytics, TF-IDF baseline |
+| Venkatesh | Synthetic dataset and preprocessing, dataset validation, Streamlit UI, feedback, MTTR analytics, TF-IDF baseline |
 
 Implementation was AI-assisted (Claude Code). Each member reviewed, tested and owns their modules. Contribution workflow: [CONTRIBUTING.md](CONTRIBUTING.md).

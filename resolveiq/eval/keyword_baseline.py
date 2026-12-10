@@ -1,6 +1,6 @@
 """TF-IDF keyword retrieval baseline (evaluation only, never used at runtime).
 
-Owner: Venky. Used by: retrieval_evaluation (Prakash) to compare semantic vs keyword retrieval.
+Owner: Venkatesh. Used by: retrieval_evaluation (Prakash) to compare semantic vs keyword retrieval.
 Must index the same history tickets with the same build_embedding_text() so the comparison is fair.
 """
 
@@ -9,7 +9,7 @@ from __future__ import annotations
 from resolveiq.core.schemas import HistoricalTicket
 from resolveiq.data.ticket_preprocessor import clean_text, index_text
 
-OWNER = "Venky"
+OWNER = "Venkatesh"
 
 
 class KeywordBaseline:

@@ -1,6 +1,6 @@
 """Reproducible synthetic dataset generator.
 
-Owner: Venky.
+Owner: Venkatesh.
 
 Outputs (in settings.dataset_dir, committed to git with a checksum):
     history.jsonl   flat LabelledHistoricalTicket rows (LabelledHistoricalTicket.to_flat())
@@ -61,7 +61,7 @@ from resolveiq.data.issue_family_catalogue import (
     get_issue_families,
 )
 
-OWNER = "Venky"
+OWNER = "Venkatesh"
 DEFAULT_SEED = 42
 DATA_SOURCE = "synthetic-v1"
 REFERENCE_TIME = datetime(2026, 12, 10, 9, 0, tzinfo=timezone.utc)

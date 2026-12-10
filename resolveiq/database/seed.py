@@ -2,7 +2,7 @@
 
 Owner: Prakash.
 
-* Validates the dataset first (Venky's validator) and refuses to seed an invalid one.
+* Validates the dataset first (Venkatesh's validator) and refuses to seed an invalid one.
 * Stores the sha256 of history.jsonl in schema_meta['dataset_checksum'].
 * Re-running with the same file is a no-op; a different file needs --reset, which
   replaces historical tickets + labels in one go (incoming tickets/analyses are kept).

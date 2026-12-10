@@ -1,6 +1,6 @@
 """Streamlit analyst UI. Talks to the backend ONLY through the HTTP API.
 
-Owner: Venky.
+Owner: Venkatesh.
 
 Run: python -m streamlit run resolveiq/ui/streamlit_app.py   (API must be running)
 

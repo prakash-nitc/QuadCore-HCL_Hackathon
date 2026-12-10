@@ -1,6 +1,6 @@
 """Analyst feedback (FR-06) and analyst-confirmed resolution (FR-09 timestamps).
 
-Owner: Venky. Tables: feedback, incoming_tickets (resolution columns), ticket_events.
+Owner: Venkatesh. Tables: feedback, incoming_tickets (resolution columns), ticket_events.
 
 resolve_ticket records that an analyst confirmed the ticket was resolved, for
 prototype MTTR measurement. It does NOT execute any remediation and does NOT
@@ -24,7 +24,7 @@ from resolveiq.core.schemas import (
 from resolveiq.database.database import from_db_timestamp, to_db_timestamp, utc_now
 from resolveiq.database.ticket_repository import db_connection
 
-OWNER = "Venky"
+OWNER = "Venkatesh"
 CLOCK_SKEW = timedelta(minutes=5)
 
 
