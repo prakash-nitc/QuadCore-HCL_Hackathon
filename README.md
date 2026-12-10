@@ -137,14 +137,23 @@ The project will use a **reproducible synthetic dataset**: about 1,800 historica
 
 ## Getting started
 
+**Status:** the full application works end to end. Tests: 102 passed, 39 skipped, 0 failed. Results: [reports/EVALUATION_REPORT.md](reports/EVALUATION_REPORT.md), worked examples: [reports/WORKED_EXAMPLES.md](reports/WORKED_EXAMPLES.md).
+
 ```bash
-python -m venv .venv && source .venv/Scripts/activate   # Windows Git Bash (macOS/Linux: .venv/bin/activate)
-pip install -r requirements.txt                          # or requirements-foundation.txt for API + tests only
-cp .env.example .env                                     # add GROQ_API_KEY and demo keys
+python -m venv .venv && source .venv/Scripts/activate   # Windows Git Bash (macOS/Linux: .venv/bin/activate); Python 3.12/3.13
+pip install -r requirements.txt
+cp .env.example .env                                     # set GROQ_API_KEY (server-side only) and RESOLVEIQ_SECURITY_ANALYST_KEY
+python -m resolveiq.bootstrap                            # dataset (if missing) -> SQLite seed -> Chroma index; idempotent
+uvicorn resolveiq.api.main:app --port 8000               # API + Swagger: http://localhost:8000/docs
+RESOLVEIQ_API_URL=http://localhost:8000 python -m streamlit run resolveiq/ui/streamlit_app.py   # UI: http://localhost:8501
 python -m pytest                                         # tests
-uvicorn resolveiq.api.main:app --reload                  # API: http://localhost:8000/docs
-python -m streamlit run resolveiq/ui/streamlit_app.py    # UI
+python -m resolveiq.eval.retrieval_evaluation --split test   # retrieval metrics (no LLM)
+python -m resolveiq.eval.worked_examples                 # live worked examples (API must be running)
 ```
+
+Individual steps: `python -m resolveiq.data.generate_dataset`, `python -m resolveiq.database.seed`, `python -m resolveiq.retrieval.index_builder`.
+
+**Deployment:** `deploy/Dockerfile` (API: runs bootstrap and then uvicorn; set `GROQ_API_KEY` and `RESOLVEIQ_SECURITY_ANALYST_KEY` as server secrets) and `deploy/Dockerfile.ui` (Streamlit; set `RESOLVEIQ_API_URL`, no Groq key). Both build from the repo root. The Dockerfiles have not been built or tested yet. The local run above is the verified demo path.
 
 Details and current limitations: [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md).
 

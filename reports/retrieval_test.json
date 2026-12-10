@@ -1,0 +1,80 @@
+{
+  "split": "test",
+  "thresholds_version": "dev-calibrated-1",
+  "thresholds_calibrated": false,
+  "sections": [
+    {
+      "name": "semantic_retrieval",
+      "n_examples": 100,
+      "metrics": {
+        "hit@1": 0.99,
+        "precision@1": 0.99,
+        "hit@3": 0.99,
+        "precision@3": 0.983,
+        "hit@5": 0.99,
+        "precision@5": 0.97,
+        "mrr@5": 0.99
+      },
+      "notes": [
+        "Relevance = same gold issue family; resolved-only search; security_analyst access.",
+        "Precision@k equals capped Recall@k here (every family has more than k resolved tickets)."
+      ]
+    },
+    {
+      "name": "keyword_baseline",
+      "n_examples": 100,
+      "metrics": {
+        "hit@1": 0.84,
+        "hit@3": 0.94,
+        "hit@5": 0.96
+      },
+      "notes": []
+    },
+    {
+      "name": "evidence_assessment",
+      "n_examples": 106,
+      "metrics": {
+        "familiar_sufficient_rate": 0.98,
+        "familiar_strong_rate": 0.85,
+        "dominant_root_cause_correct": 0.96,
+        "dominant_root_cause_correct_when_sufficient": 0.98,
+        "conflicting_rate": 0.01,
+        "unfamiliar_n": 6,
+        "unfamiliar_sufficient_rate": 0,
+        "unfamiliar_strong_rate": 0
+      },
+      "notes": [
+        "Thresholds dev-calibrated-1 (calibrated=False).",
+        "dominant_root_cause_correct compares the similarity-weighted dominant root-cause group with the gold family's root cause code (examples without evidence count as incorrect); _when_sufficient restricts it to examples that have evidence."
+      ]
+    },
+    {
+      "name": "duplicate_detection",
+      "n_examples": 106,
+      "metrics": {
+        "gold_duplicates": 20,
+        "tp": 16,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.941,
+        "recall": 0.8,
+        "f1": 0.865
+      },
+      "notes": [
+        "duplicate_threshold=0.525, window=72.0 h; candidates come from the Open/In Progress search only."
+      ]
+    },
+    {
+      "name": "restricted_access",
+      "n_examples": 106,
+      "metrics": {
+        "restricted_hits_returned_to_analyst": 0,
+        "security_examples": 8,
+        "security_examples_with_restricted_evidence_for_security_analyst": 8
+      },
+      "notes": [
+        "Analyst searches must return 0 Restricted tickets; security analysts should still see them."
+      ]
+    }
+  ]
+}

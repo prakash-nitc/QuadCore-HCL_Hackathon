@@ -26,7 +26,7 @@ PACKAGE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = PACKAGE_DIR.parent
 CONFIG_DIR = PACKAGE_DIR / "config"
 
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"  # verify against Groq's current model list
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"  # verified available on 2026-12-10 (llama-3.3-70b-versatile was retired)
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 EMBEDDING_DIMENSION = 384
 

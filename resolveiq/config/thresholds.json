@@ -1,23 +1,23 @@
 {
-  "version": "provisional-0",
+  "version": "dev-calibrated-1",
   "calibrated": false,
-  "warning": "PROVISIONAL, UNCALIBRATED VALUES. These are starting points only. They must be replaced with values chosen on the labelled development set (SOLUTION_DESIGN.md section 12.4) before any evaluation result is reported. Bump 'version' and set 'calibrated' to true when that is done.",
+  "warning": "PARTIALLY CALIBRATED. retrieval.evidence_floor (0.575, max Youden J: familiar vs unfamiliar dev examples) and retrieval.duplicate_threshold (0.525, max F1 on dev, ties -> higher) were chosen on the synthetic DEV split only (106 examples: 100 familiar, 6 unfamiliar, 19 gold duplicates); see docs/PROJECT_STATE.md. Small samples: treat as starting values. All other values are UNCALIBRATED provisional policy choices. Never tune on the test split.",
   "retrieval": {
     "top_k_retrieve": 10,
     "top_k_display": 5,
     "max_evidence_for_llm": 5,
-    "evidence_floor": 0.45,
-    "duplicate_threshold": 0.80,
+    "evidence_floor": 0.575,
+    "duplicate_threshold": 0.525,
     "duplicate_window_hours": 72
   },
   "evidence": {
     "strong_min_top_similarity": 0.65,
     "strong_min_matches": 2,
-    "agreement_ratio_min": 0.60,
+    "agreement_ratio_min": 0.6,
     "recurrence_min_matches": 3
   },
   "classification": {
-    "vote_share_high": 0.60
+    "vote_share_high": 0.6
   },
   "input": {
     "min_description_words": 6

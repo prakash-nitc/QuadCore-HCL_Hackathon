@@ -113,9 +113,10 @@ flowchart LR
 
 ```bash
 python -m resolveiq.data.generate_dataset          # datasets/*.jsonl (Venky)
-python -m resolveiq.database.database              # create tables
-# load history into SQLite: insert_historical_tickets(load_history(...))   (Prakash/Venky)
+python -m resolveiq.data.dataset_validator         # 0 problems expected (Venky)
+python -m resolveiq.database.seed                  # history -> SQLite, idempotent; --reset to replace (Prakash)
 python -m resolveiq.retrieval.index_builder        # Chroma index from history (Pranay)
+python -m resolveiq.retrieval.retrieval_demo       # live retrieval smoke test, 6 scenarios (Prakash)
 uvicorn resolveiq.api.main:app --reload            # API (Suryashis)
 python -m streamlit run resolveiq/ui/streamlit_app.py   # UI (Venky)
 python -m resolveiq.eval.evaluation_runner         # evaluation report (Venky)
