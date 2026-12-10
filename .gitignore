@@ -65,3 +65,6 @@ reports/eval_runs/
 
 # Office lock files
 ~$*
+
+# Team-internal documents (kept locally, not in the repo)
+docs/
