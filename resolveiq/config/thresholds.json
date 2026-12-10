@@ -1,0 +1,25 @@
+{
+  "version": "provisional-0",
+  "calibrated": false,
+  "warning": "PROVISIONAL, UNCALIBRATED VALUES. These are starting points only. They must be replaced with values chosen on the labelled development set (SOLUTION_DESIGN.md section 12.4) before any evaluation result is reported. Bump 'version' and set 'calibrated' to true when that is done.",
+  "retrieval": {
+    "top_k_retrieve": 10,
+    "top_k_display": 5,
+    "max_evidence_for_llm": 5,
+    "evidence_floor": 0.45,
+    "duplicate_threshold": 0.80,
+    "duplicate_window_hours": 72
+  },
+  "evidence": {
+    "strong_min_top_similarity": 0.65,
+    "strong_min_matches": 2,
+    "agreement_ratio_min": 0.60,
+    "recurrence_min_matches": 3
+  },
+  "classification": {
+    "vote_share_high": 0.60
+  },
+  "input": {
+    "min_description_words": 6
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "version": "priority-v1",
+  "description": "ITIL-style impact x urgency matrix. The LLM estimates impact and urgency; priority is always computed by core/priority_engine.py from this file.",
+  "levels": ["High", "Medium", "Low"],
+  "impact_definitions": {
+    "High": "Many users, a whole site or a business-critical service is affected.",
+    "Medium": "A team or department, or a non-critical shared service, is affected.",
+    "Low": "A single user or device is affected."
+  },
+  "urgency_definitions": {
+    "High": "Work is stopped and there is no workaround.",
+    "Medium": "Work is degraded but a workaround exists.",
+    "Low": "Minor inconvenience, cosmetic issue or a routine request."
+  },
+  "priority_labels": {
+    "P1": "Critical",
+    "P2": "High",
+    "P3": "Moderate",
+    "P4": "Low"
+  },
+  "matrix": {
+    "High":   {"High": "P1", "Medium": "P2", "Low": "P3"},
+    "Medium": {"High": "P2", "Medium": "P3", "Low": "P4"},
+    "Low":    {"High": "P3", "Medium": "P4", "Low": "P4"}
+  },
+  "overrides": [
+    {
+      "id": "SECURITY_MIN_P2",
+      "description": "Security incidents are at least P2.",
+      "when": {"category": "Security Incident"},
+      "minimum_priority": "P2"
+    },
+    {
+      "id": "PROD_SERVER_DOWN_MIN_P2",
+      "description": "A production server or VM outage is at least P2.",
+      "when": {"subcategory": "Server/VM Down", "environment": "Production"},
+      "minimum_priority": "P2"
+    }
+  ],
+  "rules": [
+    "Urgency words on their own (for example 'ASAP' or 'urgent!!') do not raise urgency; urgency must come from the effect on work.",
+    "If input completeness is 'Insufficient', no priority is assigned and the ticket is shown as 'Pending triage'."
+  ]
+}

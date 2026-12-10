@@ -1,0 +1,117 @@
+{
+  "version": "taxonomy-v1",
+  "description": "Single source of truth for categories, subcategories, default assignment groups and affected services. Used by the dataset generator, the classification prompt, schema validation, filters and the UI.",
+  "categories": [
+    {
+      "name": "Access & Authentication",
+      "assignment_group": "Identity & Access",
+      "subcategories": [
+        {"name": "Password Reset/Expiry", "definition": "User password has expired, been forgotten or must be reset."},
+        {"name": "Account Lockout", "definition": "Account is locked, usually after repeated failed sign-in attempts."},
+        {"name": "MFA Issue", "definition": "Multi-factor authentication prompt, token or authenticator app problem."},
+        {"name": "SSO/Login Failure", "definition": "Single sign-on or application login fails although credentials are valid."},
+        {"name": "Access/Permission Request", "definition": "Request for, or missing, access rights to a system, folder or application."}
+      ]
+    },
+    {
+      "name": "Network & Connectivity",
+      "assignment_group": "Network Operations",
+      "subcategories": [
+        {"name": "VPN", "definition": "Remote-access VPN client cannot connect, drops or is slow."},
+        {"name": "Wi-Fi", "definition": "Wireless network cannot be joined, is unstable or slow."},
+        {"name": "LAN/Internet Outage", "definition": "Wired network or internet access is down for a user, floor or site."},
+        {"name": "DNS Resolution", "definition": "Host names do not resolve or resolve to the wrong address."},
+        {"name": "Proxy/Firewall Block", "definition": "Traffic to a site or service is blocked by proxy or firewall rules."}
+      ]
+    },
+    {
+      "name": "Application & Software",
+      "assignment_group": "Application Support",
+      "subcategories": [
+        {"name": "Application Error/Crash", "definition": "Application shows an error, freezes or closes unexpectedly."},
+        {"name": "Performance/Slowness", "definition": "Application responds slowly or times out."},
+        {"name": "Installation/Licensing", "definition": "Software cannot be installed, updated or activated, or a licence is missing."},
+        {"name": "Functional Defect", "definition": "A feature behaves incorrectly although the application runs."}
+      ]
+    },
+    {
+      "name": "Hardware & Devices",
+      "assignment_group": "End-User Computing",
+      "subcategories": [
+        {"name": "Laptop/Desktop", "definition": "Problem with the user's computer hardware, operating system clock, battery or boot."},
+        {"name": "Printer/Scanner", "definition": "Printing or scanning fails or produces poor output."},
+        {"name": "Peripherals & Docking", "definition": "Monitor, keyboard, mouse, headset, badge reader or docking station problem."},
+        {"name": "Mobile Device", "definition": "Company phone or tablet problem, including mail or app setup on the device."}
+      ]
+    },
+    {
+      "name": "Email & Collaboration",
+      "assignment_group": "Messaging & Collaboration",
+      "subcategories": [
+        {"name": "Mailbox/Sync", "definition": "Mailbox does not open, sync or is over quota."},
+        {"name": "Mail Delivery", "definition": "Emails are not sent, not received, delayed or stuck in the outbox."},
+        {"name": "Meetings/Chat", "definition": "Online meetings, chat, audio or video calls fail."},
+        {"name": "Shared Files/Sites", "definition": "Shared drives, team sites or document libraries cannot be opened or synced."},
+        {"name": "Calendar", "definition": "Calendar entries, invitations or shared calendars do not work."}
+      ]
+    },
+    {
+      "name": "Database & Infrastructure",
+      "assignment_group": "Infrastructure & DBA",
+      "subcategories": [
+        {"name": "DB Connectivity", "definition": "Application or user cannot connect to a database."},
+        {"name": "Query Performance", "definition": "Database queries or reports are slow or time out."},
+        {"name": "Storage/Disk Space", "definition": "Disk, volume or file system is full or nearly full."},
+        {"name": "Server/VM Down", "definition": "A server or virtual machine is unreachable or not running."},
+        {"name": "Backup/Restore", "definition": "Backup job fails or data must be restored."}
+      ]
+    },
+    {
+      "name": "Security Incident",
+      "assignment_group": "Security Operations",
+      "subcategories": [
+        {"name": "Phishing", "definition": "Suspicious email, link or attachment reported or clicked."},
+        {"name": "Malware Alert", "definition": "Endpoint protection reports malware or suspicious software."},
+        {"name": "Suspicious Login", "definition": "Unexpected sign-in, location or account activity."},
+        {"name": "Data Exposure", "definition": "Sensitive data may have been shared, leaked or exposed."}
+      ]
+    },
+    {
+      "name": "Configuration & Deployment",
+      "assignment_group": "DevOps / Release",
+      "subcategories": [
+        {"name": "Deployment Failure", "definition": "A release or deployment pipeline fails or leaves a service broken."},
+        {"name": "Configuration Change Error", "definition": "A recent configuration change caused an error or outage."},
+        {"name": "Certificate Expiry", "definition": "An SSL/TLS or signing certificate has expired or is invalid on a server or service."},
+        {"name": "Environment Drift", "definition": "Environments differ unexpectedly, causing behaviour that works in one but not another."}
+      ]
+    }
+  ],
+  "services": [
+    "Windows Login",
+    "VPN",
+    "Wi-Fi",
+    "Corporate Network",
+    "Outlook",
+    "Exchange Online",
+    "Teams",
+    "SharePoint",
+    "OneDrive",
+    "SAP ERP",
+    "HR Portal",
+    "Payroll System",
+    "CRM",
+    "Jira",
+    "CI/CD Pipeline",
+    "Customer Portal",
+    "Oracle DB",
+    "SQL Server",
+    "File Server",
+    "Printer Fleet",
+    "Endpoint Protection",
+    "Laptop",
+    "Mobile Device Management",
+    "Badge Access System",
+    "Other"
+  ]
+}

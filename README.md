@@ -3,7 +3,7 @@
 **Intelligent IT Ticket Analysis and Resolution Assistant**
 Team QuadCore · HCLTech Future Ready AI Engineer Hackathon
 
-> **Status: Design phase.** The solution design is complete and under review. Implementation has not started yet, so this repository has no application code. Setup and run instructions will be added during implementation.
+> **Status: Implementation, wave 0.** The common foundation is in place: shared schemas, configuration, database schema, API skeleton, mock fixtures and module contracts. The individual modules are being built in parallel. Current state: [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md).
 
 ---
 
@@ -104,9 +104,9 @@ The project will use a **reproducible synthetic dataset**: about 1,800 historica
 | Phase | Scope | Status |
 |-------|-------|--------|
 | 0 | Repository and team workflow setup | ✅ Done |
-| 1 | Problem analysis and solution design ([SOLUTION_DESIGN.md](SOLUTION_DESIGN.md)) | ✅ Draft complete, under review |
-| 2 | Design presentation for the evaluation panel | ⏳ Next |
-| 3 | Implementation: dataset, pipeline, API, UI | ⏳ Planned |
+| 1–2 | Problem analysis, solution design ([SOLUTION_DESIGN.md](SOLUTION_DESIGN.md)) and design checkpoint | ✅ Design phase complete |
+| 3 | Implementation: common foundation (wave 0) | ✅ Done |
+| 3 | Implementation: modules, integration (waves 1–3) | 🔄 In progress |
 | 4 | Evaluation report, worked examples, final README | ⏳ Planned |
 
 ---
@@ -115,30 +115,58 @@ The project will use a **reproducible synthetic dataset**: about 1,800 historica
 
 ```
 .
-├── README.md              # This file
-├── SOLUTION_DESIGN.md     # Full solution design and justification
-├── CONTRIBUTING.md        # Branching, commit and PR workflow for the team
-├── docs/
-│   └── TEAM_PLAN.md       # Phase plan and ownership
-└── .github/               # PR and issue templates
+├── resolveiq/                 # Application package
+│   ├── config/                # taxonomy.json, priority_matrix.json, thresholds.json (single source of truth)
+│   ├── core/                  # schemas, settings, errors, access, priority engine, orchestrator
+│   ├── database/              # schema.sql, connection helpers, ticket repository
+│   ├── data/                  # issue families, dataset generator, preprocessor, validator
+│   ├── ai/                    # LLM client, embeddings, classifier, neighbour vote, confidence, RAG, citation validator
+│   ├── retrieval/             # vector store, index builder, similarity search, duplicates, evidence
+│   ├── policy/                # decision policy
+│   ├── services/              # search, audit, feedback, MTTR
+│   ├── api/                   # FastAPI app and routes
+│   ├── ui/                    # Streamlit app
+│   └── eval/                  # baselines and evaluation scripts
+├── tests/                     # pytest suite + shared fixtures (tests/fixtures)
+├── docs/                      # contracts, ownership, integration guide, project state
+├── SOLUTION_DESIGN.md
+├── requirements.txt           # full stack
+├── requirements-foundation.txt# light subset (API + tests)
+└── .env.example
 ```
-
-The application layout planned for implementation is described in [SOLUTION_DESIGN.md §5.5](SOLUTION_DESIGN.md#55-proposed-module-layout-description-only-no-files-are-created-in-this-phase).
 
 ## Getting started
 
-*To be added in Phase 3, covering environment setup, the Groq API key in `.env`, dataset generation, indexing, and running the API and UI.*
+```bash
+python -m venv .venv && source .venv/Scripts/activate   # Windows Git Bash (macOS/Linux: .venv/bin/activate)
+pip install -r requirements.txt                          # or requirements-foundation.txt for API + tests only
+cp .env.example .env                                     # add GROQ_API_KEY and demo keys
+python -m pytest                                         # tests
+uvicorn resolveiq.api.main:app --reload                  # API: http://localhost:8000/docs
+python -m streamlit run resolveiq/ui/streamlit_app.py    # UI
+```
+
+Details and current limitations: [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md).
+
+## Team documents
+
+| Document | Purpose |
+|---|---|
+| [docs/MODULE_CONTRACTS.md](docs/MODULE_CONTRACTS.md) | Exact shared interfaces, API contracts, error mapping, access rules |
+| [docs/TEAM_OWNERSHIP.md](docs/TEAM_OWNERSHIP.md) | Who owns which file |
+| [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) | Branches, dependencies, merge sequence |
+| [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md) | What works, what remains, how to run |
 
 ---
 
 ## Team QuadCore
 
-| Member | GitHub | Role |
-|--------|--------|------|
-| Prakash Kumar Sarangi | [@prakash-nitc](https://github.com/prakash-nitc) | TBD |
-| Member 2 | `@username` | TBD |
-| Member 3 | `@username` | TBD |
-| Member 4 | `@username` | TBD |
+| Member | Responsibilities |
+|--------|------------------|
+| Prakash Kumar Sarangi ([@prakash-nitc](https://github.com/prakash-nitc)) | Semantic retrieval, duplicate detection, evidence assessment, SQLite persistence, search and access restrictions, retrieval evaluation |
+| Suryashis | Groq LLM client, RAG generation, citation validation, decision policy, FastAPI and orchestration, audit logging, recommendation evaluation, final integration |
+| Pranay | Embeddings, ChromaDB indexing, LLM classification, k-NN neighbour vote, classification confidence, priority matrix, classification evaluation |
+| Venky | Synthetic dataset and preprocessing, dataset validation, TF-IDF baseline, Streamlit UI, analyst feedback, MTTR analytics, evaluation report |
 
 ## Contributing
 
