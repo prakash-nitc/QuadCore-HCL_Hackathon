@@ -1,0 +1,9 @@
+# ResolveIQ frontend (Streamlit). Holds NO Groq key; talks to the API via RESOLVEIQ_API_URL.
+#   docker build -f deploy/Dockerfile.ui -t resolveiq-ui .
+#   docker run -p 8501:8501 -e RESOLVEIQ_API_URL=http://<api-host>:8000 resolveiq-ui
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir streamlit httpx pandas pydantic
+COPY resolveiq ./resolveiq
+ENV PORT=8501
+CMD streamlit run resolveiq/ui/streamlit_app.py --server.port ${PORT} --server.address 0.0.0.0 --server.headless true
