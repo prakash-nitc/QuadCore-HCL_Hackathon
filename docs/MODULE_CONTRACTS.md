@@ -33,7 +33,7 @@ The shared interfaces every member codes against. Signatures here are copied fro
 | `priority_matrix` (impact/urgency definitions, matrix, overrides, rules) | `config/priority_matrix.json` | `priority-v1` |
 | `thresholds` (retrieval, evidence, classification, input) | `config/thresholds.json` | `provisional-0`, **`calibrated: false`** |
 | `groq_api_key` | env `GROQ_API_KEY` | none |
-| `groq_model` | env `GROQ_MODEL` | `llama-3.3-70b-versatile` (verify it is still listed by Groq) |
+| `groq_model` | env `GROQ_MODEL` | `openai/gpt-oss-120b` (verified 2026-12-10) |
 | `embedding_model` / `embedding_dimension` | env `RESOLVEIQ_EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` / 384 |
 | `chroma_collection` | env `RESOLVEIQ_CHROMA_COLLECTION` | `resolveiq_tickets` |
 | `db_path` | env `RESOLVEIQ_DB_PATH` | `storage/resolveiq.db` |
@@ -88,27 +88,27 @@ Implemented in the foundation: ✅. Stub: ⏳ (raises `NotImplementedYet` until 
 
 | | Signature | Behaviour / errors |
 |---|---|---|
-| ⏳ | `preprocess_ticket(ticket: TicketInput) -> PreprocessedTicket` | Deterministic; normalise whitespace, mask emails/phones/IPs, set completeness (`thresholds.input`), build embedding text. Thin input → `Insufficient` + reasons (no exception). |
+| ✅ | `preprocess_ticket(ticket: TicketInput) -> PreprocessedTicket` | Deterministic; normalise whitespace, mask emails/phones/IPs, set completeness (`thresholds.input`), build embedding text. Thin input → `Insufficient` + reasons (no exception). |
 | ✅ | `build_embedding_text(ticket: TicketText) -> str` | `"{title}. {description} Symptoms: a; b. Service: X."` Problem fields only. **Index and query must both use this.** |
-| ⏳ | `generate_dataset(seed: int = 42, n_history: int = 1800, output_dir: Path \| None = None) -> Path` | Same seed → identical files: `history.jsonl`, `dev/test/special.jsonl`, `dataset_card.md`. |
-| ⏳ | `load_history(path: Path) -> list[LabelledHistoricalTicket]`, `load_examples(path: Path) -> list[EvaluationExample]` | `DataValidationError` naming the bad line. |
-| ⏳ | `validate_dataset(history, examples) -> list[str]` | Problems as text; empty list = valid. |
-| ⏳ | `get_issue_families() -> list[dict]` | Catalogue structure owned by Venky. |
+| ✅ | `generate_dataset(seed: int = 42, n_history: int = 1800, output_dir: Path \| None = None) -> Path` | Same seed → identical files: `history.jsonl`, `dev/test/special.jsonl`, `dataset_card.md`. |
+| ✅ | `load_history(path: Path) -> list[LabelledHistoricalTicket]`, `load_examples(path: Path) -> list[EvaluationExample]` | `DataValidationError` naming the bad line. |
+| ✅ | `validate_dataset(history, examples) -> list[str]` | Problems as text; empty list = valid. |
+| ✅ | `get_issue_families() -> list[dict]` | Catalogue structure owned by Venky. |
 
 ### 4.2 Embeddings, index, classification, priority (Pranay)
 
 | | Signature | Behaviour / errors |
 |---|---|---|
-| ⏳ | `embed_text(text: str) -> list[float]` | Normalised, length 384. `ValueError` on empty text, `EmbeddingError` on model failure. |
-| ⏳ | `embed_texts(texts: list[str], batch_size: int = 64) -> list[list[float]]` | Order preserved; `[]` → `[]`. |
-| ⏳ | `get_collection(create: bool = False) -> Any` | Chroma collection in **cosine** space. `IndexNotBuilt` if missing and `create=False`. |
+| ✅ | `embed_text(text: str) -> list[float]` | Normalised, length 384. `ValueError` on empty text, `EmbeddingError` on model failure. |
+| ✅ | `embed_texts(texts: list[str], batch_size: int = 64) -> list[list[float]]` | Order preserved; `[]` → `[]`. |
+| ✅ | `get_collection(create: bool = False) -> Any` | Chroma collection in **cosine** space. `IndexNotBuilt` if missing and `create=False`. |
 | ✅ | `ticket_to_metadata(ticket: HistoricalTicket) -> dict[str, Any]` | Keys/types = `METADATA_FIELDS`; `created_ts` = epoch seconds; never includes evaluation labels. |
-| ⏳ | `build_vector_index(tickets: Iterable[HistoricalTicket], *, rebuild: bool = False) -> IndexBuildReport` | History split only. `id = ticket_id`, document = `build_embedding_text`. Stores `index_version`. |
+| ✅ | `build_vector_index(tickets: Iterable[HistoricalTicket], *, rebuild: bool = False) -> IndexBuildReport` | History split only. `id = ticket_id`, document = `build_embedding_text`. Stores `index_version`. |
 | ⏳ | `classify_ticket(ticket: PreprocessedTicket) -> ClassificationResult` | LLM, temperature 0, taxonomy-constrained JSON, one retry on invalid output. No retrieved examples, no confidence number, no priority. Raises `LLMUnavailable` / `LLMOutputInvalid`. |
 | ⏳ | `calculate_neighbour_vote(retrieval: RetrievalResult) -> NeighbourVote` | Similarity-weighted over **resolved** matches ≥ floor. No neighbours → empty vote. |
 | ⏳ | `vote_to_classification(vote: NeighbourVote) -> ClassificationResult \| None` | Fallback when the LLM fails; impact/urgency `None`; `source="neighbour_vote"`. |
 | ⏳ | `calculate_classification_confidence(classification: ClassificationResult \| None, vote: NeighbourVote) -> ClassificationConfidence` | High / Medium / Low per SOLUTION_DESIGN §9.6, always with reasons. |
-| ⏳ | `calculate_priority(impact: Level \| None, urgency: Level \| None, *, category: str \| None, subcategory: str \| None, environment: Environment \| None, completeness: Completeness) -> PriorityResult` | Matrix + overrides from config. Insufficient input or unknown impact/urgency → `priority=None` + `pending_reason`. |
+| ✅ | `calculate_priority(impact: Level \| None, urgency: Level \| None, *, category: str \| None, subcategory: str \| None, environment: Environment \| None, completeness: Completeness) -> PriorityResult` | Matrix + overrides from config. Insufficient input or unknown impact/urgency → `priority=None` + `pending_reason`. |
 
 ### 4.3 Retrieval, duplicates, evidence, persistence, search (Prakash)
 
@@ -117,18 +117,24 @@ Implemented in the foundation: ✅. Stub: ⏳ (raises `NotImplementedYet` until 
 | ✅ | `get_connection(db_path=None) -> sqlite3.Connection`, `connect(db_path=None)` (context manager), `init_db(db_path=None)` | Row factory, foreign keys on; `connect` commits or rolls back. |
 | ✅ | `utc_now()`, `to_db_timestamp(dt) -> str`, `from_db_timestamp(s) -> datetime \| None` | Naive datetimes → `ValueError`. |
 | ✅ | `resolve_access(api_key: str \| None, settings: Settings \| None = None) -> AccessContext`, `allowed_sensitivities(access: AccessContext) -> list[Sensitivity]` | See §6. |
-| ⏳ | `insert_historical_tickets(records: Iterable[LabelledHistoricalTicket]) -> int` | One transaction into `historical_tickets` + `ticket_eval_labels`; `DataValidationError` → nothing inserted. |
-| ⏳ | `list_history_tickets() -> list[HistoricalTicket]` | **Indexer only** (all sensitivities; not exposed through the API). |
-| ⏳ | `get_ticket_by_id(ticket_id: str, access: AccessContext) -> HistoricalTicket` | `TicketNotFound` if missing **or hidden** (same error, so restricted IDs can't be probed). |
-| ⏳ | `get_tickets_by_ids(ticket_ids: list[str], access: AccessContext) -> dict[str, HistoricalTicket]` | Missing or hidden IDs are absent; no error. |
-| ⏳ | `filter_tickets(filters: SearchFilters, access: AccessContext, limit: int = 50, offset: int = 0) -> tuple[list[HistoricalTicket], int]` | SQL browse, newest first; returns (page, total). |
-| ⏳ | `insert_incoming_ticket(ticket: TicketInput) -> TicketInput` | Assigns `NEW-xxxxxx` and `created_at` if missing; writes a `created` event. |
-| ⏳ | `get_incoming_ticket(ticket_id: str) -> TicketInput` | `TicketNotFound`. |
-| ⏳ | `get_eval_labels(ticket_ids: list[str] \| None = None) -> dict[str, EvaluationLabels]` | **Evaluation only.** |
-| ⏳ | `retrieve_similar_tickets(ticket: PreprocessedTicket, access: AccessContext, filters: SearchFilters \| None = None, top_k: int \| None = None) -> RetrievalResult` | Cosine top-k; access filter in Chroma `where`; analyst filters optional; **never filters by predicted category**; full records reloaded via `get_tickets_by_ids`. `IndexNotBuilt`, `EmbeddingError`. |
-| ⏳ | `detect_duplicates(ticket: PreprocessedTicket, retrieval: RetrievalResult, now: datetime \| None = None) -> list[DuplicateCandidate]` | Open/In Progress + same service + within window + ≥ duplicate threshold. Pure function. |
-| ⏳ | `assess_evidence(retrieval: RetrievalResult) -> EvidenceAssessment` | Floor, grouping by `root_cause_code`, agreement, strength, recurrence. Pure; never raises on empty input. |
-| ⏳ | `search_tickets(query: str \| None, filters: SearchFilters, access: AccessContext, limit: int = 50) -> SearchResponse` | Query → semantic; no query → SQL browse. |
+| ✅ | `insert_historical_tickets(records: Iterable[LabelledHistoricalTicket]) -> int` | One transaction into `historical_tickets` + `ticket_eval_labels`; `DataValidationError` → nothing inserted. |
+| ✅ | `list_history_tickets() -> list[HistoricalTicket]` | **Indexer only** (all sensitivities; not exposed through the API). |
+| ✅ | `get_ticket_by_id(ticket_id: str, access: AccessContext) -> HistoricalTicket` | `TicketNotFound` if missing **or hidden** (same error, so restricted IDs can't be probed). |
+| ✅ | `get_tickets_by_ids(ticket_ids: list[str], access: AccessContext) -> dict[str, HistoricalTicket]` | Missing or hidden IDs are absent; no error. |
+| ✅ | `filter_tickets(filters: SearchFilters, access: AccessContext, limit: int = 50, offset: int = 0) -> tuple[list[HistoricalTicket], int]` | SQL browse, newest first; returns (page, total). |
+| ✅ | `insert_incoming_ticket(ticket: TicketInput) -> TicketInput` | Assigns `NEW-xxxxxx` and `created_at` if missing; writes a `created` event. |
+| ✅ | `get_incoming_ticket(ticket_id: str) -> TicketInput` | `TicketNotFound`. |
+| ✅ | `get_eval_labels(ticket_ids: list[str] \| None = None) -> dict[str, EvaluationLabels]` | **Evaluation only.** |
+| ✅ | `retrieve_similar_tickets(ticket: PreprocessedTicket, access: AccessContext, filters: SearchFilters \| None = None, top_k: int \| None = None) -> RetrievalResult` | Cosine top-k; access filter in Chroma `where`; analyst filters optional; **never filters by predicted category**; full records reloaded via `get_tickets_by_ids`. `IndexNotBuilt`, `EmbeddingError`. |
+| ✅ | `detect_duplicates(ticket: PreprocessedTicket, retrieval: RetrievalResult, now: datetime \| None = None) -> list[DuplicateCandidate]` | Open/In Progress + same service + within window + ≥ duplicate threshold. Pure function. |
+| ✅ | `assess_evidence(retrieval: RetrievalResult) -> EvidenceAssessment` | Floor, grouping by `root_cause_code`, agreement, strength, recurrence. Pure; never raises on empty input. |
+| ✅ | `search_tickets(query: str \| None, filters: SearchFilters, access: AccessContext, limit: int = 50) -> SearchResponse` | Query → semantic; no query → SQL browse. |
+| ✅ | `retrieve_resolved_tickets(ticket, access, filters=None, top_k=None) -> RetrievalResult`, `retrieve_open_tickets(...)` | Phase 2 helpers in `similarity_search`: the same search restricted to Resolved/Closed (evidence pool → `assess_evidence`) or Open/In Progress (candidate pool → `detect_duplicates`). The orchestrator should call **both**, so resolved history cannot crowd open duplicates out of one top-k. |
+| ✅ | `build_chroma_where(filters, access) -> dict`, `search_by_text(text, access, filters=None, top_k=None) -> RetrievalResult` | Access condition is always the first `where` clause; `search_by_text` is shared by retrieval and free-text search. |
+| ✅ | `find_duplicate_candidates(ticket, retrieval, now=None, *, threshold) -> list[DuplicateCandidate]` | `detect_duplicates` with an explicit threshold (used for dev calibration only). |
+| ✅ | `count_history_tickets()`, `delete_history_tickets()`, `get_meta(key)`, `set_meta(key, value)` | Repository helpers for seeding/health; not exposed through the API. |
+| ✅ | `seed_database(dataset_dir=None, reset=False) -> dict` (`python -m resolveiq.database.seed [--reset]`) | Validates the dataset, inserts history + labels, stores the sha256 in `schema_meta`. Re-run with the same file = no-op; a different file needs `--reset`. |
+| ✅ | `clean_ticket_text(ticket) -> (ticket, pii_masked)`, `index_text(ticket) -> str` | Preprocessor helpers. `index_text` = clean + `build_embedding_text`; the index builder uses it so index and query text are produced identically. |
 
 ### 4.4 LLM, RAG, policy, orchestration, audit (Suryashis)
 

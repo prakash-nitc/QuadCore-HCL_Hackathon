@@ -1,0 +1,8 @@
+.venv/
+.env
+storage/
+.handoff/
+reports/eval_runs/
+**/__pycache__/
+.git/
+.pytest_cache/
