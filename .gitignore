@@ -62,3 +62,6 @@ chroma/
 # Per-owner Phase 2 handoff patches (local only)
 .handoff/
 reports/eval_runs/
+
+# Office lock files
+~$*

@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "reference_time": "2026-12-10T09:00:00+00:00",
+  "data_source": "synthetic-v1",
+  "families": 46,
+  "history": 1800,
+  "dev": 106,
+  "test": 106,
+  "special": 36,
+  "sha256": {
+    "history.jsonl": "233f1270a16412dd1c31e7c186bea9658cb9d922a4c13b1f5c1e64227c9e5e0a",
+    "dev.jsonl": "a8652246b13ede96ac2e22c837857afd3b6df7cac0a55b2476e835d6edcde109",
+    "test.jsonl": "b2375f8597b3ab64e8fe3598266bb07caa00f519fd64db1565f4ee1961726958",
+    "special.jsonl": "985ddabfbe04b3fddf925a2bc651e358cdfdad807c8f7ce94adc1161a4502361"
+  }
+}

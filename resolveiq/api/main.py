@@ -8,6 +8,11 @@ Docs: http://localhost:8000/docs
 
 from __future__ import annotations
 
+import logging
+import os
+import threading
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
@@ -17,7 +22,30 @@ from resolveiq.core import errors
 from resolveiq.core.schemas import HealthResponse
 from resolveiq.core.settings import get_settings
 
+log = logging.getLogger(__name__)
+
+
+def _warm_up() -> None:
+    """Load the embedding model and open the index once, so the first analysis is not slow."""
+    try:
+        from resolveiq.ai.embedding_service import embed_text
+        from resolveiq.retrieval.vector_store import get_collection
+
+        embed_text("warm up")
+        get_collection()
+    except Exception as exc:  # noqa: BLE001 - warm-up is best effort; requests report real errors
+        log.warning("warm-up skipped: %s", exc)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if os.getenv("RESOLVEIQ_WARMUP", "1") == "1":
+        threading.Thread(target=_warm_up, name="resolveiq-warmup", daemon=True).start()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="ResolveIQ API",
     version=__version__,
     description=(

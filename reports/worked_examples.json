@@ -1,0 +1,2570 @@
+[
+  {
+    "name": "Known recurring incident",
+    "request": {
+      "title": "Account locked out after password change",
+      "description": "User changed their AD password this morning and now gets 'account is locked' when signing in to Windows and Outlook. Phone still has the old password configured.",
+      "affected_service": "Active Directory",
+      "environment": "Production"
+    },
+    "seconds": 6.19,
+    "analysis": {
+      "analysis_id": "AN-d75893d765eb4c2f",
+      "ticket_id": "NEW-000006",
+      "requested_at": "2026-12-10T09:27:01Z",
+      "recommendation_at": "2026-12-10T09:27:05Z",
+      "completeness": "Complete",
+      "completeness_reasons": [
+        "Title, description, affected service and symptoms are present."
+      ],
+      "classification": {
+        "category": "Access & Authentication",
+        "subcategory": "Account Lockout",
+        "impact": "Low",
+        "urgency": "High",
+        "impact_rationale": "Only the described user is affected; no indication of broader impact.",
+        "urgency_rationale": "The user cannot sign into Windows or Outlook, blocking their work until resolved.",
+        "is_ambiguous": false,
+        "alternative_category": null,
+        "missing_information": [],
+        "source": "llm",
+        "model_id": "openai/gpt-oss-120b"
+      },
+      "neighbour_vote": {
+        "category": "Access & Authentication",
+        "subcategory": "Account Lockout",
+        "vote_share": 1.0,
+        "subcategory_vote_share": 1.0,
+        "neighbours_considered": 10
+      },
+      "classification_confidence": {
+        "band": "High",
+        "llm_vote_category_agree": true,
+        "llm_vote_subcategory_agree": true,
+        "vote_share": 1.0,
+        "reasons": [
+          "LLM and 10 similar resolved tickets agree on Access & Authentication / Account Lockout (vote share 100%)."
+        ]
+      },
+      "priority": {
+        "priority": "P3",
+        "label": "Moderate",
+        "impact": "Low",
+        "urgency": "High",
+        "matrix_priority": "P3",
+        "overrides_applied": [],
+        "pending_reason": null
+      },
+      "retrieval": {
+        "query_text": "Account locked out after password change. User changed their AD password this morning and now gets 'account is locked' when signing in to Windows and Outlook. Phone still has the old password configured. Service: Active Directory.",
+        "top_k": 10,
+        "filters": {
+          "category": null,
+          "subcategory": null,
+          "affected_service": null,
+          "assignment_group": null,
+          "environment": null,
+          "status": [
+            "Resolved",
+            "Closed"
+          ],
+          "created_from": null,
+          "created_to": null
+        },
+        "matches": [
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "locks again after unlock",
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100352",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Verify the user's identity and unlock the account.",
+                "Check the directory lockout source to find the device sending the old password.",
+                "Remove and re-add the mail account on the phone with the new password.",
+                "Clear saved credentials in Windows Credential Manager."
+              ],
+              "created_at": "2026-03-02T08:38:00Z",
+              "resolved_at": "2026-03-04T01:49:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.790982,
+            "rank": 1
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "repeated account lockout",
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101530",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-11-13T13:24:00Z",
+              "resolved_at": "2026-11-15T12:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.786149,
+            "rank": 2
+          },
+          {
+            "ticket": {
+              "title": "Repeated account lockout after password change",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Thanks.",
+              "symptoms": [],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101332",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-10-03T10:19:00Z",
+              "resolved_at": "2026-10-04T22:39:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.78467,
+            "rank": 3
+          },
+          {
+            "ticket": {
+              "title": "Repeated account lockout after password change",
+              "description": "Hello. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101305",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Verify the user's identity and unlock the account.",
+                "Check the directory lockout source to find the device sending the old password.",
+                "Remove and re-add the mail account on the phone with the new password.",
+                "Clear saved credentials in Windows Credential Manager."
+              ],
+              "created_at": "2026-09-26T19:38:00Z",
+              "resolved_at": "2026-09-29T17:27:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.78336,
+            "rank": 4
+          },
+          {
+            "ticket": {
+              "title": "Repeated account lockout after password change",
+              "description": "Hello. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Thanks.",
+              "symptoms": [],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100267",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-02-10T02:56:00Z",
+              "resolved_at": "2026-02-11T06:51:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.779798,
+            "rank": 5
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Hi team. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Please help.",
+              "symptoms": [
+                "repeated account lockout",
+                "mobile mail app asks for password"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100127",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-01-09T06:23:00Z",
+              "resolved_at": "2026-01-10T21:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.776815,
+            "rank": 6
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Please help.",
+              "symptoms": [
+                "mobile mail app asks for password"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101128",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-08-15T04:54:00Z",
+              "resolved_at": "2026-08-16T14:16:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.76839,
+            "rank": 7
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Can someone look into this?",
+              "symptoms": [
+                "repeated account lockout",
+                "locks again after unlock"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100924",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "Medium",
+              "priority": "P4",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-07-05T09:34:00Z",
+              "resolved_at": "2026-07-08T23:55:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.767049,
+            "rank": 8
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Good morning. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "repeated account lockout",
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100354",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "Medium",
+              "priority": "P4",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-03-02T16:51:00Z",
+              "resolved_at": "2026-03-06T03:49:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.766548,
+            "rank": 9
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Good morning. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "mobile mail app asks for password",
+                "locks again after unlock"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100901",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Verify the user's identity and unlock the account.",
+                "Check the directory lockout source to find the device sending the old password.",
+                "Remove and re-add the mail account on the phone with the new password.",
+                "Clear saved credentials in Windows Credential Manager."
+              ],
+              "created_at": "2026-06-30T07:35:00Z",
+              "resolved_at": "2026-07-01T06:39:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.759799,
+            "rank": 10
+          }
+        ],
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "index_version": "idx-009fa37f8cce6d45"
+      },
+      "duplicates": [],
+      "evidence": {
+        "evidence": [
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "locks again after unlock",
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100352",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Verify the user's identity and unlock the account.",
+                "Check the directory lockout source to find the device sending the old password.",
+                "Remove and re-add the mail account on the phone with the new password.",
+                "Clear saved credentials in Windows Credential Manager."
+              ],
+              "created_at": "2026-03-02T08:38:00Z",
+              "resolved_at": "2026-03-04T01:49:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.790982,
+            "rank": 1
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "repeated account lockout",
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101530",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-11-13T13:24:00Z",
+              "resolved_at": "2026-11-15T12:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.786149,
+            "rank": 2
+          },
+          {
+            "ticket": {
+              "title": "Repeated account lockout after password change",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Thanks.",
+              "symptoms": [],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101332",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-10-03T10:19:00Z",
+              "resolved_at": "2026-10-04T22:39:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.78467,
+            "rank": 3
+          },
+          {
+            "ticket": {
+              "title": "Repeated account lockout after password change",
+              "description": "Hello. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101305",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Verify the user's identity and unlock the account.",
+                "Check the directory lockout source to find the device sending the old password.",
+                "Remove and re-add the mail account on the phone with the new password.",
+                "Clear saved credentials in Windows Credential Manager."
+              ],
+              "created_at": "2026-09-26T19:38:00Z",
+              "resolved_at": "2026-09-29T17:27:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.78336,
+            "rank": 4
+          },
+          {
+            "ticket": {
+              "title": "Repeated account lockout after password change",
+              "description": "Hello. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Thanks.",
+              "symptoms": [],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100267",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-02-10T02:56:00Z",
+              "resolved_at": "2026-02-11T06:51:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.779798,
+            "rank": 5
+          }
+        ],
+        "below_floor": [
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Hi team. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Please help.",
+              "symptoms": [
+                "repeated account lockout",
+                "mobile mail app asks for password"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100127",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-01-09T06:23:00Z",
+              "resolved_at": "2026-01-10T21:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.776815,
+            "rank": 6
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Please help.",
+              "symptoms": [
+                "mobile mail app asks for password"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-101128",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-08-15T04:54:00Z",
+              "resolved_at": "2026-08-16T14:16:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.76839,
+            "rank": 7
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password. Can someone look into this?",
+              "symptoms": [
+                "repeated account lockout",
+                "locks again after unlock"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100924",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "Medium",
+              "priority": "P4",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-07-05T09:34:00Z",
+              "resolved_at": "2026-07-08T23:55:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.767049,
+            "rank": 8
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Good morning. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "repeated account lockout",
+                "account locked message at sign-in"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100354",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "Medium",
+              "priority": "P4",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Unlock the account after identity verification.",
+                "Identify the lockout source device from the directory logs.",
+                "Update or remove the stale saved password on that device.",
+                "Monitor for 30 minutes to confirm no further lockouts."
+              ],
+              "created_at": "2026-03-02T16:51:00Z",
+              "resolved_at": "2026-03-06T03:49:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.766548,
+            "rank": 9
+          },
+          {
+            "ticket": {
+              "title": "Locked out of Windows again",
+              "description": "Good morning. Every time I sign in to Windows it says the account is locked. This started after my password change; my phone also keeps asking for the mail password.",
+              "symptoms": [
+                "mobile mail app asks for password",
+                "locks again after unlock"
+              ],
+              "affected_service": "Windows Login",
+              "environment": "End-user device",
+              "ticket_id": "INC-100901",
+              "category": "Access & Authentication",
+              "subcategory": "Account Lockout",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Identity & Access",
+              "status": "Closed",
+              "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+              "root_cause_code": "PWD_CACHED_DEVICE",
+              "resolution_steps": [
+                "Verify the user's identity and unlock the account.",
+                "Check the directory lockout source to find the device sending the old password.",
+                "Remove and re-add the mail account on the phone with the new password.",
+                "Clear saved credentials in Windows Credential Manager."
+              ],
+              "created_at": "2026-06-30T07:35:00Z",
+              "resolved_at": "2026-07-01T06:39:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.759799,
+            "rank": 10
+          }
+        ],
+        "groups": [
+          {
+            "root_cause_code": "PWD_CACHED_DEVICE",
+            "ticket_ids": [
+              "INC-100352",
+              "INC-101530",
+              "INC-101332",
+              "INC-101305",
+              "INC-100267"
+            ],
+            "total_similarity": 3.924959,
+            "share": 1.0
+          }
+        ],
+        "dominant_root_cause_code": "PWD_CACHED_DEVICE",
+        "agreement_ratio": 1.0,
+        "top_similarity": 0.790982,
+        "strength": "Strong",
+        "agreement": "Consistent",
+        "recurrence_count": 5,
+        "sufficient": true,
+        "reasons": [
+          "5 resolved tickets above the floor; best similarity 0.79.",
+          "Evidence agrees: PWD_CACHED_DEVICE carries 100% of the weight.",
+          "Recurring issue: 5 similar resolved tickets share root cause PWD_CACHED_DEVICE."
+        ]
+      },
+      "recommendation": {
+        "issue_summary": "User locked out after password change, likely due to cached old credentials on a device",
+        "resolution_paths": [
+          {
+            "title": "Clear cached old password on secondary devices",
+            "suspected_root_cause": "Suspected: Old password cached on a secondary device (e.g., mobile mail client) causing repeated failed sign\u2011ins",
+            "steps": [
+              "Verify the user's identity and unlock the AD account.",
+              "Examine the domain controller lockout logs to identify the source device repeatedly sending authentication attempts.",
+              "On the identified device (e.g., phone or other client), remove the old mail/Exchange account and re\u2011add it with the new password, or update the stored credentials in the app\u2019s settings.",
+              "Clear any saved Windows credentials via Credential Manager on the user's PC.",
+              "Monitor the account for 30\u202fminutes to ensure no further lockouts occur."
+            ],
+            "supporting_ticket_ids": [
+              "INC-100352",
+              "INC-101530",
+              "INC-101332",
+              "INC-101305",
+              "INC-100267"
+            ],
+            "why_supported": "All cited tickets share the root_cause_code PWD_CACHED_DEVICE, describing lockouts after a password change caused by stale credentials cached on a mobile mail client or other secondary device.",
+            "warnings_or_prerequisites": [
+              "Ensure the analyst has verified the user's identity before unlocking the account.",
+              "Confirm that the lockout source is indeed a secondary device; if the issue affects multiple users or a service account, additional investigation may be required."
+            ],
+            "risk_flags": [],
+            "citations": [
+              {
+                "ticket_id": "INC-100352",
+                "similarity": 0.790982,
+                "resolved_at": "2026-03-04T01:49:00Z",
+                "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+                "resolution_steps": [
+                  "Verify the user's identity and unlock the account.",
+                  "Check the directory lockout source to find the device sending the old password.",
+                  "Remove and re-add the mail account on the phone with the new password.",
+                  "Clear saved credentials in Windows Credential Manager."
+                ]
+              },
+              {
+                "ticket_id": "INC-101530",
+                "similarity": 0.786149,
+                "resolved_at": "2026-11-15T12:21:00Z",
+                "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+                "resolution_steps": [
+                  "Unlock the account after identity verification.",
+                  "Identify the lockout source device from the directory logs.",
+                  "Update or remove the stale saved password on that device.",
+                  "Monitor for 30 minutes to confirm no further lockouts."
+                ]
+              },
+              {
+                "ticket_id": "INC-101332",
+                "similarity": 0.78467,
+                "resolved_at": "2026-10-04T22:39:00Z",
+                "root_cause": "Stale credentials saved on a secondary device kept retrying with the old password and locked the account.",
+                "resolution_steps": [
+                  "Unlock the account after identity verification.",
+                  "Identify the lockout source device from the directory logs.",
+                  "Update or remove the stale saved password on that device.",
+                  "Monitor for 30 minutes to confirm no further lockouts."
+                ]
+              },
+              {
+                "ticket_id": "INC-101305",
+                "similarity": 0.78336,
+                "resolved_at": "2026-09-29T17:27:00Z",
+                "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+                "resolution_steps": [
+                  "Verify the user's identity and unlock the account.",
+                  "Check the directory lockout source to find the device sending the old password.",
+                  "Remove and re-add the mail account on the phone with the new password.",
+                  "Clear saved credentials in Windows Credential Manager."
+                ]
+              },
+              {
+                "ticket_id": "INC-100267",
+                "similarity": 0.779798,
+                "resolved_at": "2026-02-11T06:51:00Z",
+                "root_cause": "Old password cached on the user's mobile mail client caused repeated failed sign-ins.",
+                "resolution_steps": [
+                  "Unlock the account after identity verification.",
+                  "Identify the lockout source device from the directory logs.",
+                  "Update or remove the stale saved password on that device.",
+                  "Monitor for 30 minutes to confirm no further lockouts."
+                ]
+              }
+            ]
+          }
+        ],
+        "clarifying_questions": [],
+        "insufficient_evidence": false,
+        "citations_validated": true,
+        "citation_violations": [],
+        "dropped_paths": 0,
+        "fallback": "none",
+        "model_id": "openai/gpt-oss-120b",
+        "prompt_version": "recommend-v1"
+      },
+      "decision": {
+        "action": "RECOMMEND",
+        "reasons": [
+          "Rule 6: strong, consistent evidence, high classification confidence and validated citations; recommend the top path for analyst review."
+        ],
+        "mandatory_escalation": false,
+        "escalation_group": null,
+        "duplicate_of_open": [],
+        "degraded_mode": false
+      },
+      "versions": {
+        "schema_version": "contracts-v1",
+        "llm_model": "openai/gpt-oss-120b",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "taxonomy_version": "taxonomy-v1",
+        "priority_matrix_version": "priority-v1",
+        "thresholds_version": "dev-calibrated-1",
+        "thresholds_calibrated": false,
+        "prompt_versions": {
+          "classify": "classify-v1",
+          "recommend": "recommend-v1"
+        },
+        "index_version": "idx-009fa37f8cce6d45"
+      },
+      "latency_ms": {
+        "retrieval_ms": 1152.1,
+        "classification_ms": 2023.4,
+        "recommendation_ms": 1301.9,
+        "total_ms": 3530.2
+      },
+      "warnings": []
+    }
+  },
+  {
+    "name": "Paraphrased incident",
+    "request": {
+      "title": "Can't get onto the corporate network from home",
+      "description": "Working remotely, the VPN client keeps spinning on 'connecting' and then times out. Internet works fine otherwise. Started after the laptop restarted for updates.",
+      "affected_service": "GlobalProtect VPN",
+      "environment": "Production"
+    },
+    "seconds": 5.07,
+    "analysis": {
+      "analysis_id": "AN-6e85d5ce72764a0d",
+      "ticket_id": "NEW-000007",
+      "requested_at": "2026-12-10T09:27:22Z",
+      "recommendation_at": "2026-12-10T09:27:25Z",
+      "completeness": "Complete",
+      "completeness_reasons": [
+        "Title, description, affected service and symptoms are present."
+      ],
+      "classification": {
+        "category": "Network & Connectivity",
+        "subcategory": "VPN",
+        "impact": "Low",
+        "urgency": "High",
+        "impact_rationale": "Only the requesting user is unable to connect to the corporate network via VPN.",
+        "urgency_rationale": "The user cannot perform remote work until VPN connectivity is restored, blocking their tasks.",
+        "is_ambiguous": false,
+        "alternative_category": null,
+        "missing_information": [],
+        "source": "llm",
+        "model_id": "openai/gpt-oss-120b"
+      },
+      "neighbour_vote": {
+        "category": "Network & Connectivity",
+        "subcategory": "VPN",
+        "vote_share": 1.0,
+        "subcategory_vote_share": 1.0,
+        "neighbours_considered": 10
+      },
+      "classification_confidence": {
+        "band": "High",
+        "llm_vote_category_agree": true,
+        "llm_vote_subcategory_agree": true,
+        "vote_share": 1.0,
+        "reasons": [
+          "LLM and 10 similar resolved tickets agree on Network & Connectivity / VPN (vote share 100%)."
+        ]
+      },
+      "priority": {
+        "priority": "P3",
+        "label": "Moderate",
+        "impact": "Low",
+        "urgency": "High",
+        "matrix_priority": "P3",
+        "overrides_applied": [],
+        "pending_reason": null
+      },
+      "retrieval": {
+        "query_text": "Can't get onto the corporate network from home. Working remotely, the VPN client keeps spinning on 'connecting' and then times out. Internet works fine otherwise. Started after the laptop restarted for updates. Service: GlobalProtect VPN.",
+        "top_k": 10,
+        "filters": {
+          "category": null,
+          "subcategory": null,
+          "affected_service": null,
+          "assignment_group": null,
+          "environment": null,
+          "status": [
+            "Resolved",
+            "Closed"
+          ],
+          "created_from": null,
+          "created_to": null
+        },
+        "matches": [
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "VPN connection attempt times out on my Windows 11 laptop. Colleagues working from home can connect.",
+              "symptoms": [
+                "internet works",
+                "started after OS update",
+                "VPN stuck on connecting"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101221",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-09-09T19:29:00Z",
+              "resolved_at": "2026-09-12T05:25:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.796743,
+            "rank": 1
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "VPN connection attempt times out on my work laptop. Colleagues working from home can connect. Thanks.",
+              "symptoms": [
+                "started after OS update"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101101",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-08-09T04:53:00Z",
+              "resolved_at": "2026-08-11T12:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.78985,
+            "rank": 2
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "Hi team. VPN connection attempt times out on my laptop. Colleagues working from home can connect.",
+              "symptoms": [
+                "started after OS update"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100716",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Medium",
+              "urgency": "Medium",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-05-15T04:48:00Z",
+              "resolved_at": "2026-05-16T01:06:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.789309,
+            "rank": 3
+          },
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "VPN connection attempt times out on my laptop. Colleagues working from home can connect. This is blocking my work.",
+              "symptoms": [
+                "VPN stuck on connecting",
+                "internet works"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100934",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-07-06T21:25:00Z",
+              "resolved_at": "2026-07-08T04:18:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.778177,
+            "rank": 4
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "Hello. VPN connection attempt times out on my desktop. Colleagues working from home can connect. Please check urgently.",
+              "symptoms": [
+                "started after OS update",
+                "internet works",
+                "connection timeout"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100424",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-03-19T11:17:00Z",
+              "resolved_at": "2026-03-22T18:24:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.770212,
+            "rank": 5
+          },
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "Good morning. VPN connection attempt times out on my work laptop. Colleagues working from home can connect. Can someone look into this?",
+              "symptoms": [
+                "VPN stuck on connecting",
+                "connection timeout"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100308",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Medium",
+              "urgency": "High",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-02-19T05:16:00Z",
+              "resolved_at": "2026-02-19T15:09:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.758189,
+            "rank": 6
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "The VPN client sits on 'connecting' and then times out after lunch today. My home internet works fine.",
+              "symptoms": [
+                "internet works"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101722",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Resolved",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-12-03T00:27:00Z",
+              "resolved_at": "2026-12-04T21:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.758041,
+            "rank": 7
+          },
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "VPN connection attempt times out on my laptop. Colleagues working from home can connect. Please help.",
+              "symptoms": [],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101407",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-10-20T06:17:00Z",
+              "resolved_at": "2026-10-23T14:34:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.753971,
+            "rank": 8
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "Hi team. The VPN client sits on 'connecting' and then times out for about an hour. My home internet works fine. Please check urgently.",
+              "symptoms": [],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101652",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-11-24T12:48:00Z",
+              "resolved_at": "2026-11-26T05:50:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.748444,
+            "rank": 9
+          },
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "Good morning. VPN connection attempt times out on my laptop. Colleagues working from home can connect.",
+              "symptoms": [
+                "connection timeout"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101001",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-07-19T22:40:00Z",
+              "resolved_at": "2026-07-20T21:31:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.747831,
+            "rank": 10
+          }
+        ],
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "index_version": "idx-009fa37f8cce6d45"
+      },
+      "duplicates": [],
+      "evidence": {
+        "evidence": [
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "VPN connection attempt times out on my Windows 11 laptop. Colleagues working from home can connect.",
+              "symptoms": [
+                "internet works",
+                "started after OS update",
+                "VPN stuck on connecting"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101221",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-09-09T19:29:00Z",
+              "resolved_at": "2026-09-12T05:25:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.796743,
+            "rank": 1
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "VPN connection attempt times out on my work laptop. Colleagues working from home can connect. Thanks.",
+              "symptoms": [
+                "started after OS update"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101101",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-08-09T04:53:00Z",
+              "resolved_at": "2026-08-11T12:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.78985,
+            "rank": 2
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "Hi team. VPN connection attempt times out on my laptop. Colleagues working from home can connect.",
+              "symptoms": [
+                "started after OS update"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100716",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Medium",
+              "urgency": "Medium",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-05-15T04:48:00Z",
+              "resolved_at": "2026-05-16T01:06:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.789309,
+            "rank": 3
+          },
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "VPN connection attempt times out on my laptop. Colleagues working from home can connect. This is blocking my work.",
+              "symptoms": [
+                "VPN stuck on connecting",
+                "internet works"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100934",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-07-06T21:25:00Z",
+              "resolved_at": "2026-07-08T04:18:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.778177,
+            "rank": 4
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "Hello. VPN connection attempt times out on my desktop. Colleagues working from home can connect. Please check urgently.",
+              "symptoms": [
+                "started after OS update",
+                "internet works",
+                "connection timeout"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100424",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-03-19T11:17:00Z",
+              "resolved_at": "2026-03-22T18:24:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.770212,
+            "rank": 5
+          }
+        ],
+        "below_floor": [
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "Good morning. VPN connection attempt times out on my work laptop. Colleagues working from home can connect. Can someone look into this?",
+              "symptoms": [
+                "VPN stuck on connecting",
+                "connection timeout"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-100308",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Medium",
+              "urgency": "High",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-02-19T05:16:00Z",
+              "resolved_at": "2026-02-19T15:09:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.758189,
+            "rank": 6
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "The VPN client sits on 'connecting' and then times out after lunch today. My home internet works fine.",
+              "symptoms": [
+                "internet works"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101722",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Resolved",
+              "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-12-03T00:27:00Z",
+              "resolved_at": "2026-12-04T21:21:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.758041,
+            "rank": 7
+          },
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "VPN connection attempt times out on my laptop. Colleagues working from home can connect. Please help.",
+              "symptoms": [],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101407",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Uninstall the old VPN client.",
+                "Install the latest client package and re-import the connection profile.",
+                "Verify the tunnel connects and internal sites load."
+              ],
+              "created_at": "2026-10-20T06:17:00Z",
+              "resolved_at": "2026-10-23T14:34:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.753971,
+            "rank": 8
+          },
+          {
+            "ticket": {
+              "title": "Cannot connect to VPN from home",
+              "description": "Hi team. The VPN client sits on 'connecting' and then times out for about an hour. My home internet works fine. Please check urgently.",
+              "symptoms": [],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101652",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-11-24T12:48:00Z",
+              "resolved_at": "2026-11-26T05:50:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.748444,
+            "rank": 9
+          },
+          {
+            "ticket": {
+              "title": "VPN client will not connect after update",
+              "description": "Good morning. VPN connection attempt times out on my laptop. Colleagues working from home can connect.",
+              "symptoms": [
+                "connection timeout"
+              ],
+              "affected_service": "VPN",
+              "environment": "End-user device",
+              "ticket_id": "INC-101001",
+              "category": "Network & Connectivity",
+              "subcategory": "VPN",
+              "impact": "Low",
+              "urgency": "High",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+              "root_cause_code": "VPN_CLIENT_OUTDATED",
+              "resolution_steps": [
+                "Check the installed VPN client version.",
+                "Install the current approved VPN client from the software portal.",
+                "Restart the device and reconnect."
+              ],
+              "created_at": "2026-07-19T22:40:00Z",
+              "resolved_at": "2026-07-20T21:31:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.747831,
+            "rank": 10
+          }
+        ],
+        "groups": [
+          {
+            "root_cause_code": "VPN_CLIENT_OUTDATED",
+            "ticket_ids": [
+              "INC-101221",
+              "INC-101101",
+              "INC-100716",
+              "INC-100934",
+              "INC-100424"
+            ],
+            "total_similarity": 3.924291,
+            "share": 1.0
+          }
+        ],
+        "dominant_root_cause_code": "VPN_CLIENT_OUTDATED",
+        "agreement_ratio": 1.0,
+        "top_similarity": 0.796743,
+        "strength": "Strong",
+        "agreement": "Consistent",
+        "recurrence_count": 5,
+        "sufficient": true,
+        "reasons": [
+          "5 resolved tickets above the floor; best similarity 0.80.",
+          "Evidence agrees: VPN_CLIENT_OUTDATED carries 100% of the weight.",
+          "Recurring issue: 5 similar resolved tickets share root cause VPN_CLIENT_OUTDATED."
+        ]
+      },
+      "recommendation": {
+        "issue_summary": "VPN client fails to connect after OS update, spinning on connecting then timing out",
+        "resolution_paths": [
+          {
+            "title": "Update VPN client to version compatible with OS",
+            "suspected_root_cause": "Suspected: VPN client is outdated and incompatible with recent OS update",
+            "steps": [
+              "Verify the current GlobalProtect client version installed on the laptop",
+              "Download the latest approved GlobalProtect client from the corporate software portal",
+              "Uninstall the existing client (if required) and install the new version",
+              "Re\u2011import any connection profile if needed",
+              "Restart the laptop and attempt to connect to GlobalProtect again"
+            ],
+            "supporting_ticket_ids": [
+              "INC-101221",
+              "INC-101101",
+              "INC-100716",
+              "INC-100934",
+              "INC-100424"
+            ],
+            "why_supported": "All cited tickets report the same root cause code VPN_CLIENT_OUTDATED where the VPN client version was not updated after an OS patch, leading to connection timeouts identical to the current symptom",
+            "warnings_or_prerequisites": [
+              "Ensure the user has administrative rights to install software on the device",
+              "Confirm the laptop is running the same OS version as in the reported tickets (e.g., Windows 11)"
+            ],
+            "risk_flags": [],
+            "citations": [
+              {
+                "ticket_id": "INC-101221",
+                "similarity": 0.796743,
+                "resolved_at": "2026-09-12T05:25:00Z",
+                "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+                "resolution_steps": [
+                  "Check the installed VPN client version.",
+                  "Install the current approved VPN client from the software portal.",
+                  "Restart the device and reconnect."
+                ]
+              },
+              {
+                "ticket_id": "INC-101101",
+                "similarity": 0.78985,
+                "resolved_at": "2026-08-11T12:21:00Z",
+                "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+                "resolution_steps": [
+                  "Uninstall the old VPN client.",
+                  "Install the latest client package and re-import the connection profile.",
+                  "Verify the tunnel connects and internal sites load."
+                ]
+              },
+              {
+                "ticket_id": "INC-100716",
+                "similarity": 0.789309,
+                "resolved_at": "2026-05-16T01:06:00Z",
+                "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+                "resolution_steps": [
+                  "Check the installed VPN client version.",
+                  "Install the current approved VPN client from the software portal.",
+                  "Restart the device and reconnect."
+                ]
+              },
+              {
+                "ticket_id": "INC-100934",
+                "similarity": 0.778177,
+                "resolved_at": "2026-07-08T04:18:00Z",
+                "root_cause": "Outdated VPN client version incompatible with the latest operating-system update.",
+                "resolution_steps": [
+                  "Uninstall the old VPN client.",
+                  "Install the latest client package and re-import the connection profile.",
+                  "Verify the tunnel connects and internal sites load."
+                ]
+              },
+              {
+                "ticket_id": "INC-100424",
+                "similarity": 0.770212,
+                "resolved_at": "2026-03-22T18:24:00Z",
+                "root_cause": "The VPN client was not upgraded after an OS update and failed to establish the tunnel.",
+                "resolution_steps": [
+                  "Uninstall the old VPN client.",
+                  "Install the latest client package and re-import the connection profile.",
+                  "Verify the tunnel connects and internal sites load."
+                ]
+              }
+            ]
+          }
+        ],
+        "clarifying_questions": [],
+        "insufficient_evidence": false,
+        "citations_validated": true,
+        "citation_violations": [],
+        "dropped_paths": 0,
+        "fallback": "none",
+        "model_id": "openai/gpt-oss-120b",
+        "prompt_version": "recommend-v1"
+      },
+      "decision": {
+        "action": "RECOMMEND",
+        "reasons": [
+          "Rule 6: strong, consistent evidence, high classification confidence and validated citations; recommend the top path for analyst review."
+        ],
+        "mandatory_escalation": false,
+        "escalation_group": null,
+        "duplicate_of_open": [],
+        "degraded_mode": false
+      },
+      "versions": {
+        "schema_version": "contracts-v1",
+        "llm_model": "openai/gpt-oss-120b",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "taxonomy_version": "taxonomy-v1",
+        "priority_matrix_version": "priority-v1",
+        "thresholds_version": "dev-calibrated-1",
+        "thresholds_calibrated": false,
+        "prompt_versions": {
+          "classify": "classify-v1",
+          "recommend": "recommend-v1"
+        },
+        "index_version": "idx-009fa37f8cce6d45"
+      },
+      "latency_ms": {
+        "retrieval_ms": 356.3,
+        "classification_ms": 1438.5,
+        "recommendation_ms": 1491.3,
+        "total_ms": 2965.7
+      },
+      "warnings": []
+    }
+  },
+  {
+    "name": "Unfamiliar incident (fallback expected)",
+    "request": {
+      "title": "Smart whiteboard in boardroom shows purple tint",
+      "description": "The interactive whiteboard in boardroom 4 displays everything with a purple tint and the pen calibration drifts by a few centimetres.",
+      "affected_service": "Meeting Room Display",
+      "environment": "Production"
+    },
+    "seconds": 7.57,
+    "analysis": {
+      "analysis_id": "AN-7998428989424e7b",
+      "ticket_id": "NEW-000008",
+      "requested_at": "2026-12-10T09:27:42Z",
+      "recommendation_at": "2026-12-10T09:27:48Z",
+      "completeness": "Complete",
+      "completeness_reasons": [
+        "Title, description, affected service and symptoms are present."
+      ],
+      "classification": {
+        "category": "Hardware & Devices",
+        "subcategory": "Peripherals & Docking",
+        "impact": "Medium",
+        "urgency": "High",
+        "impact_rationale": "Only one boardroom is affected, but it is used by multiple users for meetings, making the impact beyond a single user but not site\u2011wide.",
+        "urgency_rationale": "The display issue prevents normal meetings and cannot be worked around easily, so work is stopped for those meetings.",
+        "is_ambiguous": false,
+        "alternative_category": null,
+        "missing_information": [],
+        "source": "llm",
+        "model_id": "openai/gpt-oss-120b"
+      },
+      "neighbour_vote": {
+        "category": null,
+        "subcategory": null,
+        "vote_share": null,
+        "subcategory_vote_share": null,
+        "neighbours_considered": 0
+      },
+      "classification_confidence": {
+        "band": "Low",
+        "llm_vote_category_agree": null,
+        "llm_vote_subcategory_agree": null,
+        "vote_share": null,
+        "reasons": [
+          "No similar resolved tickets above the evidence floor to cross-check the LLM classification."
+        ]
+      },
+      "priority": {
+        "priority": "P2",
+        "label": "High",
+        "impact": "Medium",
+        "urgency": "High",
+        "matrix_priority": "P2",
+        "overrides_applied": [],
+        "pending_reason": null
+      },
+      "retrieval": {
+        "query_text": "Smart whiteboard in boardroom shows purple tint. The interactive whiteboard in boardroom 4 displays everything with a purple tint and the pen calibration drifts by a few centimetres. Service: Meeting Room Display.",
+        "top_k": 10,
+        "filters": {
+          "category": null,
+          "subcategory": null,
+          "affected_service": null,
+          "assignment_group": null,
+          "environment": null,
+          "status": [
+            "Resolved",
+            "Closed"
+          ],
+          "created_from": null,
+          "created_to": null
+        },
+        "matches": [
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Wi-Fi is not visible in the Bengaluru meeting rooms and the east side of the floor. This is blocking my work.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100886",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-06-28T02:31:00Z",
+              "resolved_at": "2026-06-28T17:53:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.267854,
+            "rank": 1
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Hi IT. Wi-Fi is not visible in the Hyderabad meeting rooms and the east side of the floor. Please help.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users",
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100935",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "High",
+              "priority": "P1",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-07-06T21:25:00Z",
+              "resolved_at": "2026-07-07T00:07:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.266705,
+            "rank": 2
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Wi-Fi is not visible in the Austin meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101621",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "Medium",
+              "urgency": "High",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-11-21T23:25:00Z",
+              "resolved_at": "2026-11-22T05:40:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.26335,
+            "rank": 3
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hi team. Wi-Fi is not visible in the Austin meeting rooms and the east side of the floor. Can someone look into this?",
+              "symptoms": [
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100085",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "High",
+              "priority": "P1",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2025-12-30T08:08:00Z",
+              "resolved_at": "2025-12-30T12:25:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.260535,
+            "rank": 4
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Hi team. Nobody on the third floor of the Bengaluru office can connect to Wi-Fi for the last two days. Thanks.",
+              "symptoms": [
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100289",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-02-14T19:19:00Z",
+              "resolved_at": "2026-02-15T09:50:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.255172,
+            "rank": 5
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Wi-Fi is not visible in the Chennai meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100438",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "Medium",
+              "urgency": "Medium",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-03-21T16:29:00Z",
+              "resolved_at": "2026-03-22T17:15:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.253534,
+            "rank": 6
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hello. Wi-Fi is not visible in the Hyderabad meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100646",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Resolved",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-05-01T18:05:00Z",
+              "resolved_at": "2026-05-02T02:54:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.249374,
+            "rank": 7
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Nobody on the third floor of the Noida office can connect to Wi-Fi since this morning.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users",
+                "wired still works"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101701",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Resolved",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-12-01T02:36:00Z",
+              "resolved_at": "2026-12-01T09:04:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.243275,
+            "rank": 8
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hello. Wi-Fi is not visible in the Chennai meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users",
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101196",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-09-03T11:42:00Z",
+              "resolved_at": "2026-09-03T23:02:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.233802,
+            "rank": 9
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hi team. Wi-Fi is not visible in the London meeting rooms and the east side of the floor. Please check urgently.",
+              "symptoms": [],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101285",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-09-23T21:59:00Z",
+              "resolved_at": "2026-09-24T05:38:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.231822,
+            "rank": 10
+          }
+        ],
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "index_version": "idx-009fa37f8cce6d45"
+      },
+      "duplicates": [],
+      "evidence": {
+        "evidence": [],
+        "below_floor": [
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Wi-Fi is not visible in the Bengaluru meeting rooms and the east side of the floor. This is blocking my work.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100886",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-06-28T02:31:00Z",
+              "resolved_at": "2026-06-28T17:53:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.267854,
+            "rank": 1
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Hi IT. Wi-Fi is not visible in the Hyderabad meeting rooms and the east side of the floor. Please help.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users",
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100935",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "High",
+              "priority": "P1",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-07-06T21:25:00Z",
+              "resolved_at": "2026-07-07T00:07:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.266705,
+            "rank": 2
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Wi-Fi is not visible in the Austin meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101621",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "Medium",
+              "urgency": "High",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-11-21T23:25:00Z",
+              "resolved_at": "2026-11-22T05:40:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.26335,
+            "rank": 3
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hi team. Wi-Fi is not visible in the Austin meeting rooms and the east side of the floor. Can someone look into this?",
+              "symptoms": [
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100085",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "High",
+              "priority": "P1",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2025-12-30T08:08:00Z",
+              "resolved_at": "2025-12-30T12:25:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.260535,
+            "rank": 4
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Hi team. Nobody on the third floor of the Bengaluru office can connect to Wi-Fi for the last two days. Thanks.",
+              "symptoms": [
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100289",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-02-14T19:19:00Z",
+              "resolved_at": "2026-02-15T09:50:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.255172,
+            "rank": 5
+          },
+          {
+            "ticket": {
+              "title": "Wi-Fi outage in meeting rooms",
+              "description": "Wi-Fi is not visible in the Chennai meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100438",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "Medium",
+              "urgency": "Medium",
+              "priority": "P3",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-03-21T16:29:00Z",
+              "resolved_at": "2026-03-22T17:15:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.253534,
+            "rank": 6
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hello. Wi-Fi is not visible in the Hyderabad meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-100646",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Resolved",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-05-01T18:05:00Z",
+              "resolved_at": "2026-05-02T02:54:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.249374,
+            "rank": 7
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Nobody on the third floor of the Noida office can connect to Wi-Fi since this morning.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users",
+                "wired still works"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101701",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Resolved",
+              "root_cause": "Access point hardware failure on the affected floor.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-12-01T02:36:00Z",
+              "resolved_at": "2026-12-01T09:04:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.243275,
+            "rank": 8
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hello. Wi-Fi is not visible in the Chennai meeting rooms and the east side of the floor.",
+              "symptoms": [
+                "Wi-Fi unavailable for many users",
+                "network not visible"
+              ],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101196",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Identify offline APs on the controller dashboard.",
+                "Dispatch on-site support to replace the faulty unit.",
+                "Verify clients reconnect."
+              ],
+              "created_at": "2026-09-03T11:42:00Z",
+              "resolved_at": "2026-09-03T23:02:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.233802,
+            "rank": 9
+          },
+          {
+            "ticket": {
+              "title": "No Wi-Fi on the whole floor",
+              "description": "Hi team. Wi-Fi is not visible in the London meeting rooms and the east side of the floor. Please check urgently.",
+              "symptoms": [],
+              "affected_service": "Wi-Fi",
+              "environment": "Production",
+              "ticket_id": "INC-101285",
+              "category": "Network & Connectivity",
+              "subcategory": "Wi-Fi",
+              "impact": "High",
+              "urgency": "Medium",
+              "priority": "P2",
+              "assignment_group": "Network Operations",
+              "status": "Closed",
+              "root_cause": "A failed wireless access point / PoE switch port took down coverage for the area.",
+              "root_cause_code": "WIFI_AP_FAILURE",
+              "resolution_steps": [
+                "Check the wireless controller for offline access points.",
+                "Power-cycle the affected PoE switch port.",
+                "Replace the failed access point if it does not recover.",
+                "Confirm coverage with a site walk."
+              ],
+              "created_at": "2026-09-23T21:59:00Z",
+              "resolved_at": "2026-09-24T05:38:00Z",
+              "sensitivity": "Normal",
+              "data_source": "synthetic-v1"
+            },
+            "similarity": 0.231822,
+            "rank": 10
+          }
+        ],
+        "groups": [],
+        "dominant_root_cause_code": null,
+        "agreement_ratio": null,
+        "top_similarity": 0.267854,
+        "strength": "None",
+        "agreement": "Not applicable",
+        "recurrence_count": 0,
+        "sufficient": false,
+        "reasons": [
+          "No resolved historical ticket reaches the evidence floor 0.57 (best resolved match 0.27)."
+        ]
+      },
+      "recommendation": null,
+      "decision": {
+        "action": "ESCALATE",
+        "reasons": [
+          "Rule 2: no resolved historical ticket is similar enough to support a recommendation; escalate to a human analyst."
+        ],
+        "mandatory_escalation": false,
+        "escalation_group": "End-User Computing",
+        "duplicate_of_open": [],
+        "degraded_mode": false
+      },
+      "versions": {
+        "schema_version": "contracts-v1",
+        "llm_model": "openai/gpt-oss-120b",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "taxonomy_version": "taxonomy-v1",
+        "priority_matrix_version": "priority-v1",
+        "thresholds_version": "dev-calibrated-1",
+        "thresholds_calibrated": false,
+        "prompt_versions": {
+          "classify": "classify-v1",
+          "recommend": "recommend-v1"
+        },
+        "index_version": "idx-009fa37f8cce6d45"
+      },
+      "latency_ms": {
+        "retrieval_ms": 393.6,
+        "classification_ms": 5343.0,
+        "total_ms": 5391.0
+      },
+      "warnings": [
+        "Recommendation skipped: no sufficiently similar resolved ticket (evidence gate)."
+      ]
+    }
+  }
+]
