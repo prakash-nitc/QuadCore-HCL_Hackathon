@@ -17,8 +17,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from resolveiq.core.errors import not_implemented
+from resolveiq.core.errors import IndexNotBuilt
 from resolveiq.core.schemas import HistoricalTicket
+from resolveiq.core.settings import get_settings
 
 OWNER = "Pranay"
 
@@ -57,9 +58,60 @@ def ticket_to_metadata(ticket: HistoricalTicket) -> dict[str, Any]:
     }
 
 
+COSINE_CONFIGURATION = {"hnsw": {"space": "cosine"}}
+_CLIENTS: dict[str, Any] = {}
+
+
+def get_client() -> Any:
+    """One persistent Chroma client per index path (telemetry off)."""
+    path = get_settings().vector_index_path
+    key = str(path)
+    if key not in _CLIENTS:
+        import chromadb
+
+        path.mkdir(parents=True, exist_ok=True)
+        _CLIENTS[key] = chromadb.PersistentClient(
+            path=key, settings=chromadb.Settings(anonymized_telemetry=False))
+    return _CLIENTS[key]
+
+
+def reset_clients() -> None:
+    """Forget cached clients (tests that switch index paths)."""
+    _CLIENTS.clear()
+
+
+def collection_space(collection: Any) -> str | None:
+    """Distance space the collection was created with ('cosine', 'l2', 'ip')."""
+    config = getattr(collection, "configuration_json", None) or {}
+    hnsw = config.get("hnsw") or {}
+    return hnsw.get("space")
+
+
+def create_collection(name: str, metadata: dict[str, Any] | None = None) -> Any:
+    """Create a new cosine-space collection. We always pass our own embeddings."""
+    return get_client().create_collection(
+        name=name, configuration=COSINE_CONFIGURATION, metadata=metadata or {"purpose": "resolveiq history"},
+        embedding_function=None)
+
+
 def get_collection(create: bool = False) -> Any:
     """Return the persistent Chroma collection (cosine space).
 
     Raises IndexNotBuilt if it does not exist and create=False.
     """
-    not_implemented("get_collection", OWNER)
+    from chromadb.errors import NotFoundError
+
+    name = get_settings().chroma_collection
+    client = get_client()
+    try:
+        collection = client.get_collection(name=name, embedding_function=None)
+    except (NotFoundError, ValueError) as exc:
+        if not create:
+            raise IndexNotBuilt(
+                f"vector index collection {name!r} not found; run python -m resolveiq.retrieval.index_builder"
+            ) from exc
+        collection = create_collection(name)
+    space = collection_space(collection)
+    if space not in (None, "cosine"):
+        raise IndexNotBuilt(f"collection {name!r} uses {space!r} distance; rebuild it with cosine")
+    return collection
